@@ -239,12 +239,10 @@ stage.addEventListener('pointerdown', () => {
   taps++;
   const t = jump();
   setTimeout(() => setNum(n + 1), t);
-  if (taps === 1) hint.innerHTML = '양 한 마리…<br><span class="tapme">한 번 더 톡!</span>';
-  if (taps === 2) hint.innerHTML = '양 두 마리… 하아암~<br><span class="tapme">조금만 더…</span>';
-  if (taps === 3) { mode = 'auto'; hint.innerHTML = '음냐… 졸려…<small>양들이 알아서 넘어가요</small>'; setTimeout(flood, 1800); }
+  if (taps === 1) { mode = 'auto'; hint.innerHTML = '양 한 마리… 음냐… 졸려…<small>양들이 알아서 넘어가요</small>'; setTimeout(flood, 800); }
 });
 function flood() {
-  const start = n, end = 2027, D = 4000, t0 = performance.now();
+  const start = n, end = 2027, D = 2500, t0 = performance.now();
   const spawn = setInterval(() => jump(1000 + Math.random() * 500, .5 + Math.random() * .35, true, Math.random() * 6 - 3), 150);
   const tick = setInterval(() => SFX.pop(1.6 + Math.random()), 170);
   hint.style.opacity = 0;
@@ -252,7 +250,7 @@ function flood() {
     const p = Math.min(1, (now - t0) / D), e = p * p * (3 - 2 * p);
     num.textContent = Math.round(start + (end - start) * e);
     if (p < 1) requestAnimationFrame(step);
-    else { clearInterval(spawn); clearInterval(tick); setNum(end); setTimeout(bigSheep, 1500); }
+    else { clearInterval(spawn); clearInterval(tick); setNum(end); setTimeout(bigSheep, 600); }
   })(t0);
 }
 function bigSheep() {
@@ -260,26 +258,26 @@ function bigSheep() {
   const s = makeSheep('sleepy', 44, 30, 94, 'breathe'); s.style.zIndex = 5;
   s.animate([{ transform: 'translate(-50%,-100%) translateY(60%)' }, { transform: 'translate(-50%,-100%)' }], { duration: 700, easing: 'cubic-bezier(.3,1.5,.5,1)', fill: 'forwards' });
   s.style.transform = 'translate(-50%,-100%)';
-  setTimeout(() => { squish(s); bubble(s, '매애애애애~ (하품)'); SFX.bleat(.75, 1.1); }, 850);
+  setTimeout(() => { squish(s); bubble(s, '매애애애애~ (하품)'); SFX.bleat(.75, 1.1); }, 500);
   setTimeout(() => {
     document.body.classList.add('morning'); stage.classList.add('morning');
     setKind(s, 'stand'); squish(s);
     const w = document.createElement('div'); w.className = 'wake'; w.textContent = '어? 날이 밝았다!'; stage.appendChild(w);
-    setTimeout(() => w.classList.add('out'), 1400); setTimeout(() => w.remove(), 1900);
-  }, 2700);
+    setTimeout(() => w.classList.add('out'), 1000); setTimeout(() => w.remove(), 1400);
+  }, 2000);
   setTimeout(() => {
     document.getElementById('glow').classList.add('on');
     document.getElementById('sun').classList.add('up'); SFX.chime(); onomato('뾰로로롱~');
     setTimeout(() => { const r = document.getElementById('sun').getBoundingClientRect(); sparkle(r.left + r.width / 2, r.top + r.height / 2, 26); }, 900);
-  }, 4200);
-  setTimeout(() => { setKind(s, 'bleat'); s.classList.remove('breathe'); s.classList.add('hop'); bubble(s, '매애애애~!'); SFX.bleat(1.15); }, 5000);
+  }, 3000);
+  setTimeout(() => { setKind(s, 'bleat'); s.classList.remove('breathe'); s.classList.add('hop'); bubble(s, '매애애애~!'); SFX.bleat(1.15); }, 3700);
   setTimeout(() => {
     const f1 = makeSheep('stand', 15, 67, 68.5, 'hop'), f2 = makeSheep('stand', 12.5, 81, 66.5, 'hop flip');
     [f1, f2].forEach((f, i) => { f.style.transform = 'translate(-50%,-100%)'; f.style.zIndex = 3; f.querySelector('.b').style.animationDelay = (-i * .3) + 's'; f.animate([{ opacity: 0, transform: 'translate(-50%,-80%) scale(.6)' }, { opacity: 1, transform: 'translate(-50%,-100%)' }], { duration: 500, delay: i * 250, easing: 'cubic-bezier(.3,1.6,.5,1)', fill: 'backwards' }); });
     setTimeout(() => { bubble(f1, '매~'); SFX.bleat(1.45, .45); }, 600);
     setTimeout(() => { bubble(f2, '매애~'); SFX.bleat(1.6, .45); }, 1100);
-  }, 5400);
-  setTimeout(() => { s.animate([{ top: '94%' }, { top: '80%' }], { duration: 700, easing: 'cubic-bezier(.3,1.3,.5,1)', fill: 'forwards' }); finale(); }, 7000);
+  }, 4000);
+  setTimeout(() => { s.animate([{ top: '94%' }, { top: '80%' }], { duration: 700, easing: 'cubic-bezier(.3,1.3,.5,1)', fill: 'forwards' }); finale(); }, 5200);
 }
 const LETTER = `몽글몽글 양의 해, 2027년이 밝았어요.<br>올 한 해 포근하고 따뜻한 일들이<br>솜털처럼 가득 쌓이길 바라요.`;
 function finale() {
