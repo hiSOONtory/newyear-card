@@ -93,9 +93,12 @@ body.morning{background:#f3c9cf}
 .finale .greet span{display:inline-block;opacity:0}
 .finale.in .greet span{animation:popin .55s cubic-bezier(.3,1.8,.5,1) both}
 .finale.in .year{opacity:1;transform:none}
-.finale .letter{margin-top:auto;background:rgba(255,255,255,.92);border-radius:22px;padding:14px 18px;font-size:clamp(15px,4.2cqw,19px);line-height:1.6;max-width:420px;width:100%;box-shadow:0 6px 0 rgba(74,54,64,.1);opacity:0;transform:translateY(30px);transition:.7s 1.4s cubic-bezier(.3,1.4,.5,1)}
+.finale .letter{margin-top:auto;background:rgba(255,255,255,.92);border-radius:22px;padding:14px 16px;font-size:clamp(13px,3.9cqw,18px);line-height:1.55;word-break:keep-all;max-width:420px;width:100%;box-shadow:0 6px 0 rgba(74,54,64,.1);opacity:0;transform:translateY(30px);transition:.7s 1.4s cubic-bezier(.3,1.4,.5,1)}
 .finale.in .letter{opacity:1;transform:none}
+.finale .letter{position:relative}
+.finale .letter .peek{position:absolute;left:2%;bottom:calc(100% - 12px);width:26%;pointer-events:none;transform-origin:50% 100%;animation:breathe 2.6s ease-in-out infinite}
 .finale .letter p{margin:0}
+.finale .letter p+p{margin-top:.55em}
 .finale .sign{text-align:right;margin-top:6px!important;color:#b05a3c}
 .finale .again{margin-top:10px;font:inherit;font-size:16px;border:0;border-radius:999px;padding:10px 22px;min-height:44px;background:#ff8a5c;color:#fff;box-shadow:0 4px 0 #e0623a;opacity:0;transition:.5s 2.2s}
 .finale.in .again{opacity:1}
@@ -277,14 +280,24 @@ function bigSheep() {
     setTimeout(() => { bubble(f1, '매~'); SFX.bleat(1.45, .45); }, 600);
     setTimeout(() => { bubble(f2, '매애~'); SFX.bleat(1.6, .45); }, 1100);
   }, 4000);
-  setTimeout(() => { s.animate([{ top: '94%' }, { top: '80%' }], { duration: 700, easing: 'cubic-bezier(.3,1.3,.5,1)', fill: 'forwards' }); finale(); }, 5200);
+  setTimeout(() => { s.animate([{ top: '94%' }, { top: '80%' }], { duration: 700, easing: 'cubic-bezier(.3,1.3,.5,1)', fill: 'forwards' }); s.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 600, delay: 900, fill: 'forwards' }); finale(); }, 5200);
 }
-const LETTER = `몽글몽글 양의 해, 2027년이 밝았어요.<br>올 한 해 포근하고 따뜻한 일들이<br>솜털처럼 가득 쌓이길 바라요.`;
+const LETTER = `몽글몽글 양의 해, 2027년이 밝았어요.<br>
+지난 한 해도 정말 애 많이 쓰셨어요.<br>
+바쁜 날도, 마음처럼 안 되는 날도 있었지만<br>
+여기까지 온 것만으로도 참 잘하셨어요.</p>
+<p>새해에는 잠 못 들고 양 세는 밤보다<br>
+눕자마자 스르르 잠드는 밤이 많았으면 좋겠어요.<br>
+아침은 조금 더 가볍게,<br>
+하루는 조금 더 자주 웃으며 보내시길 바라요.</p>
+<p>몸도 마음도 건강하시고,<br>
+올 한 해 포근하고 따뜻한 일들이<br>
+솜털처럼 가득 쌓이길 바라요.`;
 function finale() {
   const f = document.createElement('div'); f.className = 'finale';
   f.innerHTML = `<p class="year">2027 정미년 · 양의 해</p>
     <h1 class="greet">${[...'새해 복 많이 받으세요'].map((c, i) => `<span style="animation-delay:${300 + i * 70}ms">${c === ' ' ? '&nbsp;' : c}</span>`).join('')}</h1>
-    <div class="letter"><p>${LETTER}</p><p class="sign">정수훈 드림</p></div>
+    <div class="letter"><img class="peek" src="${IMG.stand}" alt=""><p>${LETTER}</p><p class="sign">정수훈 드림</p></div>
     <button class="again" type="button">다시 보기</button>`;
   stage.appendChild(f);
   requestAnimationFrame(() => f.classList.add('in'));
