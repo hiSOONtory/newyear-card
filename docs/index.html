@@ -124,45 +124,36 @@ const num = document.getElementById('num'), count = document.getElementById('cou
 /* 해 그림이 아침 배경 위로 보이도록: 해 레이어를 아침 배경 위로 올림 */
 art.appendChild(document.querySelector('.glow')); art.appendChild(document.querySelector('.sunclip'));
 
-/* 효과음 (합성음) */
+/* 효과음 (녹음 파일, 출처: SOUND_CREDITS.md) */
 const SFX = {
-  ctx: null, on: true, master: null,
+  ctx: null, on: true, master: null, buf: {}, raw: {},
+  load() {
+    ['sheep', 'boing', 'twinkle'].forEach(k => { this.raw[k] = fetch(`sound/${k}.mp3`).then(r => r.ok ? r.arrayBuffer() : null).catch(() => null); });
+  },
   init() {
-    if (!this.ctx) { try { this.ctx = new (window.AudioContext || window.webkitAudioContext)(); this.master = this.ctx.createGain(); this.master.gain.value = .8; this.master.connect(this.ctx.destination); } catch (e) { this.ctx = null; } }
+    if (!this.ctx) {
+      try {
+        this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+        this.master = this.ctx.createGain(); this.master.gain.value = .9; this.master.connect(this.ctx.destination);
+        Object.entries(this.raw).forEach(([k, pr]) => pr.then(a => a && this.ctx.decodeAudioData(a, b => { this.buf[k] = b; }, () => {})));
+      } catch (e) { this.ctx = null; }
+    }
     if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
   },
-  ok() { return this.on && this.ctx; },
-  bleat(p = 1, dur = .85) {
-    if (!this.ok()) return;
-    const c = this.ctx, t = c.currentTime, f = 400 * p;
-    const o = c.createOscillator(); o.type = 'sawtooth';
-    o.frequency.setValueAtTime(f * 1.2, t); o.frequency.exponentialRampToValueAtTime(f, t + .1); o.frequency.linearRampToValueAtTime(f * .88, t + dur);
-    const lfo = c.createOscillator(), lg = c.createGain(); lfo.frequency.value = 7.5; lg.gain.value = f * .06; lfo.connect(lg).connect(o.frequency);
-    const g = c.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.22, t + .05); g.gain.setValueAtTime(.2, t + dur * .65); g.gain.exponentialRampToValueAtTime(.001, t + dur);
-    const f1 = c.createBiquadFilter(); f1.type = 'bandpass'; f1.frequency.value = 850 * p; f1.Q.value = 2.5;
-    const f2 = c.createBiquadFilter(); f2.type = 'bandpass'; f2.frequency.value = 2300 * p; f2.Q.value = 4;
-    const g2 = c.createGain(); g2.gain.value = .5;
-    o.connect(f1).connect(g); o.connect(f2).connect(g2).connect(g); g.connect(this.master);
-    o.start(t); lfo.start(t); o.stop(t + dur + .05); lfo.stop(t + dur + .05);
+  play(k, rate = 1, vol = 1, dur) {
+    if (!this.on || !this.ctx || !this.buf[k]) return;
+    const c = this.ctx, t = c.currentTime, src = c.createBufferSource(), g = c.createGain();
+    src.buffer = this.buf[k]; src.playbackRate.value = rate;
+    const len = Math.min(dur || Infinity, src.buffer.duration / rate);
+    g.gain.setValueAtTime(vol, t); g.gain.setValueAtTime(vol, t + len * .75); g.gain.linearRampToValueAtTime(0, t + len);
+    src.connect(g).connect(this.master); src.start(t); src.stop(t + len + .02);
   },
-  pop(p = 1) {
-    if (!this.ok()) return;
-    const c = this.ctx, t = c.currentTime, o = c.createOscillator(), g = c.createGain();
-    o.type = 'sine'; o.frequency.setValueAtTime(900 * p, t); o.frequency.exponentialRampToValueAtTime(300 * p, t + .12);
-    g.gain.setValueAtTime(.22, t); g.gain.exponentialRampToValueAtTime(.001, t + .15);
-    o.connect(g).connect(this.master); o.start(t); o.stop(t + .16);
-  },
-  chime() {
-    if (!this.ok()) return;
-    const c = this.ctx, t = c.currentTime;
-    [1047, 1175, 1319, 1568, 1760, 2093, 2349, 2637, 3136].forEach((f, i) => {
-      const o = c.createOscillator(), g = c.createGain(), s = t + i * .06;
-      o.type = i % 2 ? 'triangle' : 'sine'; o.frequency.setValueAtTime(f, s);
-      g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(.13, s + .01); g.gain.exponentialRampToValueAtTime(.001, s + .55);
-      o.connect(g).connect(this.master); o.start(s); o.stop(s + .6);
-    });
-  }
+  bleat(p = 1, dur = 1) { this.play('sheep', p, .9, Math.max(dur, .7)); },
+  jump() { this.play('boing', 1.1, .55, .7); },
+  tick(p = 1) { this.play('boing', p, .22, .14); },
+  chime() { this.play('twinkle', 1, 1); }
 };
+SFX.load();
 (function soundButton() {
   const b = document.createElement('button');
   b.className = 'snd'; b.type = 'button'; b.setAttribute('aria-label', '소리 켜기·끄기');
@@ -231,7 +222,7 @@ function jump(dur = 1700, scale = 1, quiet = false, dy = 0) {
   const an = el.animate(kf, { duration: dur, easing: 'linear', fill: 'forwards' });
   an.onfinish = () => el.remove();
   if (!quiet) {
-    setTimeout(() => { SFX.pop(1.3); const r = el.getBoundingClientRect(), sr = stage.getBoundingClientRect(), b = document.createElement('div'); b.className = 'boing'; b.textContent = '폴짝!'; b.style.left = (r.left - sr.left + r.width * .5) + 'px'; b.style.top = (r.top - sr.top - 10) + 'px'; stage.appendChild(b); setTimeout(() => b.remove(), 800); }, dur * .36);
+    setTimeout(() => { SFX.jump(); const r = el.getBoundingClientRect(), sr = stage.getBoundingClientRect(), b = document.createElement('div'); b.className = 'boing'; b.textContent = '폴짝!'; b.style.left = (r.left - sr.left + r.width * .5) + 'px'; b.style.top = (r.top - sr.top - 10) + 'px'; stage.appendChild(b); setTimeout(() => b.remove(), 800); }, dur * .36);
     setTimeout(() => SFX.bleat(.95 + Math.random() * .4, .6), dur * .45);
   }
   return dur * .55;
@@ -247,7 +238,7 @@ stage.addEventListener('pointerdown', () => {
 function flood() {
   const start = n, end = 2027, D = 2500, t0 = performance.now();
   const spawn = setInterval(() => jump(1000 + Math.random() * 500, .5 + Math.random() * .35, true, Math.random() * 6 - 3), 150);
-  const tick = setInterval(() => SFX.pop(1.6 + Math.random()), 170);
+  const tick = setInterval(() => SFX.tick(1.6 + Math.random()), 170);
   hint.style.opacity = 0;
   (function step(now) {
     const p = Math.min(1, (now - t0) / D), e = p * p * (3 - 2 * p);
