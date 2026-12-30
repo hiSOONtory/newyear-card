@@ -1,0 +1,28 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width"><meta name=robots content=noindex><title>t</title>
+<style>body{margin:0;font:12px monospace}iframe{width:500px;height:560px;border:0;display:block}pre{margin:4px;white-space:pre-wrap}</style>
+<button id=hide>HIDE</button><button id=show>SHOW</button><button id=loop>LOOPTEST</button> <span id=now></span>
+<iframe id=f></iframe><pre id=log></pre>
+<script>
+const slow=location.search.includes('slow'),f=document.getElementById('f'),L=document.getElementById('log');
+let t0=0,an,am,W,last=-9;const say=s=>L.textContent=s+'\n'+L.textContent;
+(async()=>{
+ if(slow){const h=await(await fetch('index.html?'+Date.now())).text();
+  f.srcdoc=h.replace('<head>','<head><script>{const o=fetch;window.fetch=(u,...a)=>String(u).includes("bgm")?new Promise(r=>setTimeout(r,9000)).then(()=>o(u,...a)):o(u,...a)}<\/script>');}
+ else f.src='index.html?'+Date.now();
+ setInterval(()=>{ W=f.contentWindow;let S;try{S=W.eval('SFX')}catch(e){return}
+  if(!S.ctx){now.textContent='no ctx, bgm requested='+('bgm' in S.raw);return}
+  if(!t0)t0=performance.now();
+  const tap=n=>{const a=S.ctx.createAnalyser();a.fftSize=8192;n.connect(a);return a},rms=a=>{if(!a)return'-';const b=new Float32Array(8192);a.getFloatTimeDomainData(b);let s=0,p=0;for(const v of b){s+=v*v;p=Math.max(p,Math.abs(v))}return (10*Math.log10(s/8192+1e-12)).toFixed(0)+'/'+(20*Math.log10(p+1e-12)).toFixed(0)};
+  if(!am)am=tap(S.master);if(S.music&&!an)an=tap(S.music);
+  const t=(performance.now()-t0)/1000,num=(f.contentDocument.querySelector('.num,#num')||{}).textContent;
+  const s=`${t.toFixed(1)}s ctx=${S.ctx.state} on=${S.on} music=${S.music?'gain '+S.music.gain.value.toFixed(2):'none'} bgmRMS/pk=${rms(an)} sfx=${rms(am)} n=${num||''} letter=${!!f.contentDocument.querySelector('.finale.land')}`;
+  now.textContent=s;if(t-last>=1){last=t;say(s)}
+ },200);
+})();
+const vis=h=>{const d=f.contentDocument;Object.defineProperty(d,'hidden',{configurable:true,get:()=>h});d.dispatchEvent(new W.Event('visibilitychange'));say(h?'--HIDE':'--SHOW')};
+hide.onclick=()=>vis(true);show.onclick=()=>vis(false);
+loop.onclick=async()=>{const S=W.eval('SFX'),b=S.buf.bgm,[a,z]=S.bgmLoop,sr=b.sampleRate,o=new OfflineAudioContext(1,sr*8,sr),s=o.createBufferSource();s.buffer=b;s.loop=true;s.loopStart=a;s.loopEnd=z;s.connect(o.destination);s.start(0,z-4);const d=(await o.startRendering()).getChannelData(0);
+ const r=[];for(let i=3.5*sr|0;i<4.5*sr;i+=sr/20|0){let q=0;for(let k=0;k<(sr/20|0);k++)q+=d[i+k]**2;r.push((10*Math.log10(q/(sr/20)+1e-12)).toFixed(0))}
+ let mx=0,at=0,g=0;for(let i=1;i<d.length;i++){const v=Math.abs(d[i]-d[i-1]);if(v>g)g=v;if(Math.abs(i-4*sr)<sr*.01&&v>mx){mx=v}}
+ say(`--LOOP dur=${b.duration.toFixed(3)} sr=${sr} rms50ms=${r.join(' ')} maxstep@join=${mx.toFixed(4)} maxstep overall=${g.toFixed(4)}`)};
+</script>

@@ -140,24 +140,33 @@ art.appendChild(document.querySelector('.glow')); art.appendChild(document.query
 /* 효과음 (녹음 파일, 출처: SOUND_CREDITS.md) */
 const SFX = {
   ctx: null, on: true, master: null, buf: {}, raw: {},
-  bgm: '', bgmVol: .3, music: null, /* bgm: sound 폴더의 배경음악 이름(확장자 빼고). 비우면 배경음악 없이 동작 */
+  bgm: 'bgm', bgmVol: .26, bgmLoop: [29.790, 95.619], music: null, /* bgm: sound 폴더의 배경음악 이름(확장자 빼고). 비우면 배경음악 없이 동작. bgmLoop: 되풀이할 구간(초). 끝과 처음이 이어지게 다듬어 둠 */
+  get(k) {
+    this.raw[k] = fetch(`sound/${k}.mp3`).then(r => r.ok ? r.arrayBuffer() : null).catch(() => null);
+    if (this.ctx) this.decode(k);
+  },
   load() {
-    ['sheep', 'boing', 'twinkle', this.bgm].filter(Boolean).forEach(k => { this.raw[k] = fetch(`sound/${k}.mp3`).then(r => r.ok ? r.arrayBuffer() : null).catch(() => null); });
+    ['sheep', 'boing', 'twinkle'].forEach(k => this.get(k));
+    /* 배경음악은 커서 그림이 다 뜬 다음에 받음. 먼저 눌러도 카드는 그대로 가고, 받아지면 이어서 시작 */
+    if (this.bgm) addEventListener('load', () => this.get(this.bgm));
+  },
+  decode(k) {
+    this.raw[k].then(a => a && this.ctx.decodeAudioData(a, b => { this.buf[k] = b; if (k === this.bgm) this.startMusic(); }, () => {})).catch(() => {});
   },
   init() {
     if (!this.ctx) {
       try {
         this.ctx = new (window.AudioContext || window.webkitAudioContext)();
         this.master = this.ctx.createGain(); this.master.gain.value = .9; this.master.connect(this.ctx.destination);
-        Object.entries(this.raw).forEach(([k, pr]) => pr.then(a => a && this.ctx.decodeAudioData(a, b => { this.buf[k] = b; if (k === this.bgm) this.startMusic(); }, () => {})));
+        Object.keys(this.raw).forEach(k => this.decode(k));
       } catch (e) { this.ctx = null; }
     }
-    if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+    if (this.ctx && this.ctx.state !== 'running') this.ctx.resume().catch(() => {});
   },
   startMusic() { /* 처음 톡 누른 뒤 작게 깔고 되풀이 */
     const c = this.ctx, src = c.createBufferSource();
     this.music = c.createGain(); this.music.gain.value = 0;
-    src.buffer = this.buf[this.bgm]; src.loop = true;
+    src.buffer = this.buf[this.bgm]; src.loop = true; [src.loopStart, src.loopEnd] = this.bgmLoop;
     src.connect(this.music).connect(c.destination); src.start();
     this.fadeMusic(2);
   },
