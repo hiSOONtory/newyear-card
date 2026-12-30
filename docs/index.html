@@ -38,6 +38,7 @@ body.morning{background:#f3c9cf}
 /* 해님: 언덕 뒤에서 올라오도록 배경의 언덕 아래쪽을 해 앞에 한 겹 더 깖 */
 .bg.hill{clip-path:polygon(0.0% 65.00%,18.5% 64.48%,27.8% 65.42%,30.6% 65.52%,36.1% 64.22%,38.9% 63.85%,41.7% 63.59%,44.4% 63.54%,47.2% 63.85%,50.0% 64.27%,52.8% 64.90%,55.6% 65.52%,58.3% 66.20%,61.1% 66.46%,63.9% 66.20%,66.7% 66.15%,69.4% 66.35%,73.1% 66.77%,78.7% 64.69%,83.3% 63.33%,88.0% 62.34%,92.6% 61.93%,100.0% 61.93%,100% 100%,0 100%)}
 .bg.day{will-change:opacity}
+.sunwrap,.glow{will-change:transform,opacity}
 .sunwrap{position:absolute;left:52%;top:33.54%;width:44%;transform:translate(-50%,120%) scale(.7);opacity:0}
 .sunwrap.up{animation:sunup 2.8s cubic-bezier(.3,.55,.25,1) forwards}
 @keyframes sunup{0%{opacity:1;transform:translate(-50%,120%) scale(.7)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
@@ -88,7 +89,7 @@ body.morning{background:#f3c9cf}
 .onomato span{display:inline-block;animation:rise .7s cubic-bezier(.25,1.15,.4,1) both}
 .onomato.out{transition:.8s ease-in-out;opacity:0;transform:translate(-50%,-20px)}
 @keyframes rise{from{transform:translateY(24px);opacity:0}}
-.spark{position:fixed;width:10px;height:10px;border-radius:50%;pointer-events:none;z-index:50;animation:spark 1s ease-out forwards}
+.spark{will-change:transform,opacity;position:fixed;width:10px;height:10px;border-radius:50%;pointer-events:none;z-index:50;animation:spark 1s ease-out forwards}
 .spark.st{border-radius:0;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);width:16px;height:16px}
 @keyframes spark{0%{transform:translate(-50%,-50%) scale(.4)}60%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(0);opacity:0}}
 .snd{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;z-index:60;font:inherit;font-size:14px;border:0;border-radius:999px;padding:8px 14px;min-height:40px;background:rgba(255,255,255,.75);color:#5a3d4a;box-shadow:0 2px 0 rgba(0,0,0,.08)}
@@ -281,7 +282,7 @@ function sparkle(x, y, n = 12) {
     s.style.cssText = `left:${x}px;top:${y}px;--dx:${Math.cos(a) * d}px;--dy:${Math.sin(a) * d}px;background:${colors[i % colors.length]};animation-delay:${Math.random() * 150}ms`;
     box.appendChild(s);
   }
-  document.body.appendChild(box); later(1300, () => box.remove()); /* 한꺼번에 치워야 끊기지 않음 */
+  document.body.appendChild(box); later(4350, () => box.remove()); /* 양들이 앉아서 잠깐 쉴 때 한꺼번에 치워야 끊기지 않음 */
 }
 function onomato(text) {
   const d = document.createElement('div'); d.className = 'onomato';
