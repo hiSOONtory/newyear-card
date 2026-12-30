@@ -89,9 +89,7 @@ body.morning{background:#f3c9cf}
 .onomato span{display:inline-block;animation:rise .7s cubic-bezier(.25,1.15,.4,1) both}
 .onomato.out{transition:.8s ease-in-out;opacity:0;transform:translate(-50%,-20px)}
 @keyframes rise{from{transform:translateY(24px);opacity:0}}
-.spark{will-change:transform,opacity;position:fixed;width:10px;height:10px;border-radius:50%;pointer-events:none;z-index:50;animation:spark 1s ease-out forwards}
-.spark.st{border-radius:0;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);width:16px;height:16px}
-@keyframes spark{0%{transform:translate(-50%,-50%) scale(.4)}60%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(0);opacity:0}}
+.twinkle{position:fixed;left:0;top:0;width:320px;height:320px;pointer-events:none;z-index:50;will-change:transform}
 .snd{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;z-index:60;font:inherit;font-size:14px;border:0;border-radius:999px;padding:8px 14px;min-height:40px;background:rgba(255,255,255,.75);color:#5a3d4a;box-shadow:0 2px 0 rgba(0,0,0,.08)}
 /* 마무리 */
 .finale{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:max(7%,52px) 18px max(18px,env(safe-area-inset-bottom));z-index:30;pointer-events:none;text-align:center}
@@ -274,15 +272,25 @@ function bubble(el, text, ms = 1500) {
   el.querySelector('.b').appendChild(b);
   later(ms, () => b.classList.add('out')); later(ms + 550, () => b.remove());
 }
+/* 반짝이: 요소를 여러 개 띄우면 사라질 때 끊겨서, 미리 만들어 둔 작은 그림판 한 장에 그림 */
+const twinkle = document.createElement('canvas'), TW = 320; twinkle.className = 'twinkle'; twinkle.width = twinkle.height = TW * 2; document.body.appendChild(twinkle);
 function sparkle(x, y, n = 12) {
-  const colors = ['#ffd36e', '#ff9db3', '#9ad7ff', '#fff', '#ffe9a8'], box = document.createElement('div');
-  for (let i = 0; i < n; i++) {
-    const s = document.createElement('i'); s.className = 'spark' + (i % 3 === 0 ? ' st' : '');
-    const a = Math.random() * Math.PI * 2, d = 50 + Math.random() * 90;
-    s.style.cssText = `left:${x}px;top:${y}px;--dx:${Math.cos(a) * d}px;--dy:${Math.sin(a) * d}px;background:${colors[i % colors.length]};animation-delay:${Math.random() * 150}ms`;
-    box.appendChild(s);
-  }
-  document.body.appendChild(box); later(4350, () => box.remove()); /* 양들이 앉아서 잠깐 쉴 때 한꺼번에 치워야 끊기지 않음 */
+  const colors = ['#ffd36e', '#ff9db3', '#9ad7ff', '#fff', '#ffe9a8'], g = twinkle.getContext('2d'), t0 = performance.now();
+  const bits = Array.from({ length: n }, (_, i) => { const a = Math.random() * Math.PI * 2, d = 60 + Math.random() * 90; return { star: i % 3 === 0, c: colors[i % colors.length], dx: Math.cos(a) * d, dy: Math.sin(a) * d, late: Math.random() * 150 }; });
+  twinkle.style.transform = `translate(${x - TW / 2}px,${y - TW / 2}px)`;
+  const draw = now => {
+    let alive = false; g.setTransform(2, 0, 0, 2, TW, TW); g.clearRect(-TW / 2, -TW / 2, TW, TW);
+    for (const o of bits) {
+      const t = (now - t0 - o.late) / 1000; if (t >= 1) continue; alive = true; if (t < 0) continue;
+      const e = 1 - (1 - t) ** 3, r = (o.star ? 9 : 5) * (t < .15 ? .4 + 4 * t : 1 - (t - .15) / .85);
+      g.globalAlpha = t < .6 ? 1 : (1 - t) / .4; g.fillStyle = o.c; g.beginPath();
+      if (o.star) for (let k = 0; k < 8; k++) { const q = k * Math.PI / 4, m = k % 2 ? r * .34 : r; g.lineTo(o.dx * e + Math.cos(q) * m, o.dy * e + Math.sin(q) * m); }
+      else g.arc(o.dx * e, o.dy * e, Math.max(r, 0), 0, 7);
+      g.fill();
+    }
+    if (alive) requestAnimationFrame(draw);
+  };
+  requestAnimationFrame(draw);
 }
 function onomato(text) {
   const d = document.createElement('div'); d.className = 'onomato';
