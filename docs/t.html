@@ -73,8 +73,8 @@ body.morning{background:#f3c9cf}
 /* 글자 */
 .count{position:absolute;left:0;right:0;top:29%;text-align:center;color:#fff3c4;font-size:clamp(34px,10cqw,56px);line-height:1.1;z-index:6;text-shadow:0 0 14px rgba(255,236,170,.55),0 3px 0 rgba(30,30,80,.35);transition:opacity .8s}
 .count b{font-weight:400;display:inline-block;min-width:2.4ch}
-.count.bump b{animation:bump .25s}
-@keyframes bump{50%{transform:scale(1.35)}}
+.count.bump b{animation:bump .45s ease-in-out}
+@keyframes bump{40%{transform:scale(1.14)}}
 .morning .count{opacity:0}
 .hint{position:absolute;left:0;right:0;top:calc(29% + clamp(50px,14cqw,76px));text-align:center;color:#e8e6ff;font-size:clamp(18px,5.2cqw,26px);z-index:6;transition:opacity .5s;text-shadow:0 2px 0 rgba(30,30,80,.4)}
 .hint small{display:block;font-size:.62em;opacity:.8;margin-top:6px}
@@ -228,7 +228,7 @@ function setKind(el, kind) { /* 살짝 움츠렸다 펴는 사이에 다음 자�
   const old = el.querySelector('.pic:not(.old)');
   old.insertAdjacentHTML('beforebegin', pic(kind)); old.classList.add('old');
   old.previousElementSibling.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, delay: 140, fill: 'backwards', easing: 'ease-in-out' });
-  old.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, delay: 260, fill: 'both', easing: 'ease-in-out' }).onfinish = () => old.remove();
+  old.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 170, delay: 250, fill: 'both', easing: 'ease-in-out' }).onfinish = () => old.remove();
 }
 /* 화면 왼쪽 밖에서 길을 따라 걸어옴: 느려지는 만큼 발걸음도 작아지다 멈춤 */
 function walkIn(el, x, dur, delay) {
@@ -259,11 +259,11 @@ function bow(root, delay = 0, period = 0) {
   const opt = { duration: T, delay, iterations: period ? Infinity : 1 };
   root.querySelector('.hd').animate(hd, opt); root.querySelector('.shut').animate(sh, opt); root.querySelector('.bd').animate(bd, opt);
 }
-function bubble(el, text) {
+function bubble(el, text, ms = 1500) {
   const b = document.createElement('div'); b.className = 'bubble';
   b.innerHTML = [...text].map((c, i) => `<span style="animation-delay:${i * 55}ms">${c === ' ' ? '&nbsp;' : c}</span>`).join('');
   el.querySelector('.b').appendChild(b);
-  setTimeout(() => b.classList.add('out'), 1500); setTimeout(() => b.remove(), 2050);
+  later(ms, () => b.classList.add('out')); later(ms + 550, () => b.remove());
 }
 function sparkle(x, y, n = 12) {
   const colors = ['#ffd36e', '#ff9db3', '#9ad7ff', '#fff', '#ffe9a8'];
@@ -364,7 +364,7 @@ function family() {
   /* 셋이 나란히 고개 숙여 인사 */
   later(6700, () => setKind(s, 'stand'));
   later(7050, () => all.forEach((x, i) => bow(x, i * 140)));
-  later(7450, () => bubble(s, '꾸벅~'));
+  later(7450, () => bubble(s, '꾸벅~', 900));
   later(7900, () => finale(all));
 }
 const LETTER = `몽글몽글 양의 해, 2027년이 밝았어요.<br>
