@@ -5,6 +5,7 @@
 
 - `docs/index.html`: 카드 페이지
 - `docs/img/`: Google Flow(나노바나나)로 그린 배경·양·해 그림
+- `docs/font/`: 편지 글꼴(서울한강체, 서울특별시). 출처는 `docs/FONT_CREDITS.md`
 - `docs/card.jpg`: 카톡 등에서 링크 미리보기에 뜨는 그림
 
 ## 고치는 방법
