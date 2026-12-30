@@ -140,7 +140,7 @@ art.appendChild(document.querySelector('.glow')); art.appendChild(document.query
 /* 효과음 (녹음 파일, 출처: SOUND_CREDITS.md) */
 const SFX = {
   ctx: null, on: true, master: null, buf: {}, raw: {},
-  bgm: 'bgm', bgmVol: .26, bgmLoop: [29.790, 95.619], music: null, /* bgm: sound 폴더의 배경음악 이름(확장자 빼고). 비우면 배경음악 없이 동작. bgmLoop: 되풀이할 구간(초). 끝과 처음이 이어지게 다듬어 둠 */
+  bgm: 'bgm', bgmVol: .34, bgmLoop: [29.790, 95.619], music: null, /* bgm: sound 폴더의 배경음악 이름(확장자 빼고). 비우면 배경음악 없이 동작. bgmLoop: 되풀이할 구간(초). 끝과 처음이 이어지게 다듬어 둠 */
   get(k) {
     this.raw[k] = fetch(`sound/${k}.mp3`).then(r => r.ok ? r.arrayBuffer() : null).catch(() => null);
     if (this.ctx) this.decode(k);
