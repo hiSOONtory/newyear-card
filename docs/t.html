@@ -13,7 +13,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Jua&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/bg_night.webp"><link rel="preload" as="image" href="img/sheep_jump.webp">
+<link rel="preload" as="font" type="font/woff2" href="font/letter.woff2" crossorigin>
 <style>
+/* 편지 글꼴: 서울한강체 M (서울특별시, 공공누리 제1유형)에서 편지에 쓴 글자만 뽑은 파일. 장체 파일이 오면 letter.woff2만 바꾸면 됨. 출처는 FONT_CREDITS.md */
+@font-face{font-family:'Letter';src:url(font/letter.woff2) format('woff2');font-display:swap}
 :root{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;overflow:hidden;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
@@ -99,17 +102,16 @@ body.morning{background:#f3c9cf}
 .finale.in .greet{opacity:1;transform:none}
 .finale.in .year{opacity:1;transform:none}
 .finale .lw{position:relative;margin-top:auto;max-width:100%}
-.finale .letter{background:rgba(255,255,255,.7);border-radius:22px;padding:12px 16px 10px;font-size:clamp(12px,3.7cqw,17px);line-height:1.45;word-break:keep-all;box-shadow:0 6px 0 rgba(74,54,64,.1);opacity:0;transform:translateY(70px);transition:opacity .9s ease-out,transform 1.2s cubic-bezier(.25,.8,.35,1)}
+/* 편지: 시안 1번(노란 형광펜) */
+.finale .letter{font-family:'Letter','Jua','Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#3a2e36;-webkit-text-stroke:.026em currentColor;background:rgba(255,255,255,.93);border-radius:1.28em;padding:1em .9em .62em;font-size:3.5cqw;line-height:1.53;white-space:nowrap;box-shadow:0 .4em .95em rgba(60,45,60,.24);opacity:0;transform:translateY(70px);transition:opacity .9s ease-out,transform 1.2s cubic-bezier(.25,.8,.35,1)}
 .finale.land .letter{opacity:1;transform:none}
 .finale .peek{position:absolute;bottom:calc(100% - 8px);width:27%;left:0;pointer-events:none;transform-origin:0 0;z-index:2}
 .finale .peek .pic{aspect-ratio:503/554}
 .finale .p2{left:auto;right:14%;width:17%}.finale .p3{left:auto;right:0;width:14%}
 .finale .letter p{margin:0}
-.finale .letter p+p{margin-top:.45em}
-.finale .sign{text-align:right;margin-top:4px!important;line-height:1.2;color:#14264d}
-.finale .sign b{display:inline-block;font-weight:400;font-size:1.9em;letter-spacing:.04em;padding:0 .22em;margin-right:.06em;-webkit-text-stroke:.6px currentColor;background:linear-gradient(transparent 14%,#ffd83d 14%,#ffd83d 94%,transparent 94%);border-radius:.2em}
-.finale .sign.n2 b{color:#fff;background:#14264d;border-radius:999px;padding:.08em .5em .04em;font-size:1.7em}
-.finale .sign.n3 b{color:#0a6b4a;background:none;font-size:2.3em;-webkit-text-stroke:6px #fff;paint-order:stroke;text-shadow:0 3px 0 rgba(10,107,74,.35)}
+.finale .letter p+p{margin-top:.5em}
+.finale .letter .sign{text-align:right;margin:.5em 1.3em 0 0;line-height:1;font-size:1.11em;color:#14264d;-webkit-text-stroke:.04em currentColor}
+.finale .sign b{display:inline-block;font-weight:400;font-size:2.2em;line-height:.98;padding:0 .24em;margin-right:.02em;-webkit-text-stroke:.05em currentColor;background:#ffd83d;border-radius:.11em}
 .finale .again{margin-top:10px;font:inherit;font-size:16px;border:0;border-radius:999px;padding:10px 22px;min-height:44px;background:#ff8a5c;color:#fff;box-shadow:0 4px 0 #e0623a;opacity:0;transition:.8s 1.4s}
 .finale.land .again{opacity:1}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
@@ -378,13 +380,11 @@ const LETTER = `몽글몽글 양의 해, 2027년이 밝았어요.<br>
 <p>몸도 마음도 늘 건강하시고,<br>
 양털처럼 포근하고 따뜻한 한 해<br>
 보내시길 진심으로 바라요.`;
-/* 이름 모양: 기본은 노란 형광펜, 주소 끝에 ?name=2, ?name=3을 붙이면 비교안이 보임 */
-const NAME = { 2: ' n2', 3: ' n3' }[new URLSearchParams(location.search).get('name')] || '';
 function finale(flock) {
   const f = document.createElement('div'); f.className = 'finale';
   f.innerHTML = `<p class="year">2027 정미년 · 양의 해</p>
     <h1 class="greet">새해 복 많이 받으세요</h1>
-    <div class="lw"><div class="letter"><p>${LETTER}</p><p class="sign${NAME}"><b>정수훈</b> 드림</p></div><div class="peek"></div><div class="peek p2 flip"></div><div class="peek p3 flip"></div></div>
+    <div class="lw"><div class="letter"><p>${LETTER}</p><p class="sign"><b>정수훈</b> 드림</p></div><div class="peek"></div><div class="peek p2 flip"></div><div class="peek p3 flip"></div></div>
     <button class="again" type="button">다시 보기</button>`;
   stage.appendChild(f);
   void f.offsetWidth; f.classList.add('in');
