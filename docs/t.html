@@ -34,9 +34,9 @@ body.morning{background:#f3c9cf}
 .zzz i:nth-child(2){animation-delay:1s;font-size:1.25em}.zzz i:nth-child(3){animation-delay:2s;font-size:1.5em}
 @keyframes zz{0%{opacity:0;transform:translate(0,10px)}30%{opacity:1}100%{opacity:0;transform:translate(26px,-30px)}}
 .morning .zzz{opacity:0}
-/* 해님: 언덕 뒤에서 올라오도록 지평선에서 잘림 */
-.sunclip{position:absolute;left:0;right:0;top:0;height:64%;overflow:hidden;pointer-events:none}
-.sunwrap{position:absolute;left:52%;top:52.4%;width:44%;transform:translate(-50%,120%) scale(.7);opacity:0}
+/* 해님: 언덕 뒤에서 올라오도록 언덕 능선 모양대로 가림 */
+.sunclip{position:absolute;inset:0;clip-path:polygon(0 0,0.0% 65.00%,18.5% 64.48%,27.8% 65.42%,30.6% 65.52%,36.1% 64.22%,38.9% 63.85%,41.7% 63.59%,44.4% 63.54%,47.2% 63.85%,50.0% 64.27%,52.8% 64.90%,55.6% 65.52%,58.3% 66.20%,61.1% 66.46%,63.9% 66.20%,66.7% 66.15%,69.4% 66.35%,73.1% 66.77%,78.7% 64.69%,83.3% 63.33%,88.0% 62.34%,92.6% 61.93%,100.0% 61.93%,100% 0);pointer-events:none}
+.sunwrap{position:absolute;left:52%;top:33.54%;width:44%;transform:translate(-50%,120%) scale(.7);opacity:0}
 .sunwrap.up{animation:sunup 2.8s cubic-bezier(.3,.55,.25,1) forwards}
 @keyframes sunup{0%{opacity:1;transform:translate(-50%,120%) scale(.7)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
 .sunwrap img{display:block;width:100%;animation:sunbob 3s ease-in-out infinite;filter:drop-shadow(0 0 18px rgba(255,214,110,.8))}
