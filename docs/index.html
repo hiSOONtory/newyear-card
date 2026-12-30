@@ -113,14 +113,17 @@ body.morning{background:#f3c9cf}
 .finale.in .greet{opacity:1;transform:none}
 .finale.in .year{opacity:1;transform:none}
 .finale .lw{position:relative;margin-top:auto;max-width:100%}
-.finale .letter{background:rgba(255,255,255,.7);border-radius:22px;padding:12px 16px 10px;font-size:clamp(13px,3.7cqw,17px);line-height:1.45;word-break:keep-all;box-shadow:0 6px 0 rgba(74,54,64,.1);opacity:0;transform:translateY(70px);transition:opacity .7s .25s ease-out,transform 1s .25s cubic-bezier(.25,.8,.35,1)}
+.finale .letter{background:rgba(255,255,255,.7);border-radius:22px;padding:12px 16px 10px;font-size:clamp(12px,3.7cqw,17px);line-height:1.45;word-break:keep-all;box-shadow:0 6px 0 rgba(74,54,64,.1);opacity:0;transform:translateY(70px);transition:opacity .7s .25s ease-out,transform 1s .25s cubic-bezier(.25,.8,.35,1)}
 .finale.in .letter{opacity:1;transform:none}
 .finale .peek{position:absolute;bottom:calc(100% - 8px);width:27%;left:0;pointer-events:none;transform-origin:0 0;z-index:2}
 .finale .peek .pic{aspect-ratio:503/554}
 .finale .p2{left:auto;right:14%;width:17%}.finale .p3{left:auto;right:0;width:14%}
 .finale .letter p{margin:0}
 .finale .letter p+p{margin-top:.45em}
-.finale .sign{text-align:right;margin-top:2px!important;color:#6a3fa0}
+.finale .sign{text-align:right;margin-top:4px!important;line-height:1.2;color:#14264d}
+.finale .sign b{display:inline-block;font-weight:400;font-size:1.9em;letter-spacing:.04em;padding:0 .22em;margin-right:.06em;-webkit-text-stroke:.6px currentColor;background:linear-gradient(transparent 14%,#ffd83d 14%,#ffd83d 94%,transparent 94%);border-radius:.2em}
+.finale .sign.n2 b{color:#fff;background:#14264d;border-radius:999px;padding:.08em .5em .04em;font-size:1.7em}
+.finale .sign.n3 b{color:#0a6b4a;background:none;font-size:2.3em;-webkit-text-stroke:6px #fff;paint-order:stroke;text-shadow:0 3px 0 rgba(10,107,74,.35)}
 .finale .again{margin-top:10px;font:inherit;font-size:16px;border:0;border-radius:999px;padding:10px 22px;min-height:44px;background:#ff8a5c;color:#fff;box-shadow:0 4px 0 #e0623a;opacity:0;transition:.5s 2.2s}
 .finale.in .again{opacity:1}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
@@ -333,19 +336,21 @@ function family() {
 const LETTER = `몽글몽글 양의 해, 2027년이 밝았어요.<br>
 지난 한 해도 정말 애 많이 쓰셨어요.<br>
 바쁜 날도, 마음처럼 안 되는 날도 있었지만<br>
-여기까지 온 것만으로도 참 잘하셨어요.</p>
+묵묵히 여기까지 오신 것만으로도 충분히 잘해내신 거예요.</p>
 <p>새해에는 잠 못 들고 양 세는 밤보다<br>
-눕자마자 스르르 잠드는 밤이 많았으면 좋겠어요.<br>
+눕자마자 스르르 잠드는 밤이 더 많았으면 좋겠어요.<br>
 아침은 조금 더 가볍게,<br>
-하루는 조금 더 자주 웃으며 보내시길 바라요.</p>
-<p>몸도 마음도 건강하시고,<br>
-올 한 해 포근하고 따뜻한 일들이<br>
-솜털처럼 가득 쌓이길 바라요.`;
+하루는 조금 더 자주 웃으며 보내셨으면 해요.</p>
+<p>몸도 마음도 늘 건강하시고,<br>
+양털처럼 포근하고 따뜻한 한 해<br>
+보내시길 진심으로 바라요.`;
+/* 이름 모양: 기본은 노란 형광펜, 주소 끝에 ?name=2, ?name=3을 붙이면 비교안이 보임 */
+const NAME = { 2: ' n2', 3: ' n3' }[new URLSearchParams(location.search).get('name')] || '';
 function finale(flock) {
   const f = document.createElement('div'); f.className = 'finale';
   f.innerHTML = `<p class="year">2027 정미년 · 양의 해</p>
     <h1 class="greet">새해 복 많이 받으세요</h1>
-    <div class="lw"><div class="letter"><p>${LETTER}</p><p class="sign">정수훈 드림</p></div><div class="peek"></div><div class="peek p2 flip"></div><div class="peek p3 flip"></div></div>
+    <div class="lw"><div class="letter"><p>${LETTER}</p><p class="sign${NAME}"><b>정수훈</b> 드림</p></div><div class="peek"></div><div class="peek p2 flip"></div><div class="peek p3 flip"></div></div>
     <button class="again" type="button">다시 보기</button>`;
   stage.appendChild(f);
   /* 인사하던 양 셋이 그 자리에서 폴짝, 올라오는 편지 위로 옮겨 감 */
