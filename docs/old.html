@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>새해 복 많이 받으세요 · 2027 양의 해</title>
+<meta name="description" content="양 세다 보니 새해가 밝았어요. 2027 정미년 새해 인사">
+<meta property="og:url" content="https://hisoontory.github.io/newyear-card/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="정수훈 님이 새해 인사를 보냈어요">
+<meta property="og:description" content="톡 눌러 양을 세어 보세요.">
+<meta property="og:image" content="https://hisoontory.github.io/newyear-card/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Jua&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/bg_night.webp"><link rel="preload" as="image" href="img/sheep_jump.webp">
+<link rel="preload" as="font" type="font/woff2" href="font/letter.woff2" crossorigin>
+<style>
+/* 편지 글꼴: 서울한강체 M (서울특별시, 공공누리 제1유형)에서 편지에 쓴 글자만 뽑은 파일. 장체 파일이 오면 letter.woff2만 바꾸면 됨. 출처는 FONT_CREDITS.md */
+@font-face{font-family:'Letter';src:url(font/letter.woff2) format('woff2');font-display:swap}
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+body{font-family:'Jua','Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#4a3640;user-select:none;-webkit-user-select:none;background:#2b2f63;transition:background 3.2s ease-in-out}
+body.morning{background:#f3c9cf}
+.stage{position:fixed;top:0;bottom:0;left:50%;width:min(100vw,56.25vh);width:min(100vw,56.25dvh);transform:translateX(-50%);overflow:hidden;background:#2b2f63;container-type:size}
+.art{position:absolute;top:0;height:100%;aspect-ratio:1080/1920;left:50%;transform:translateX(-50%)}
+.bg{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+.bg.day{opacity:0;transition:opacity 3.4s ease-in-out}
+.morning .bg.day{opacity:1}
+.shade{position:absolute;inset:0;background:linear-gradient(rgba(40,40,110,0) 0%,rgba(40,40,110,.12) 45%,rgba(30,34,100,.42) 70%,rgba(24,28,80,.55) 100%);mix-blend-mode:multiply;transition:opacity 3.4s ease-in-out}
+.morning .shade{opacity:0}
+.star{position:absolute;width:var(--s);height:var(--s);background:#fff7cf;border-radius:50%;box-shadow:0 0 6px 1px #fff3b0;animation:tw 2.4s ease-in-out infinite alternate;transition:opacity 1.6s}
+.morning .star{opacity:0!important}
+@keyframes tw{from{opacity:.2}to{opacity:1}}
+.zzz{position:absolute;left:33%;top:7%;color:#fff3c4;font-family:'Gaegu',sans-serif;font-size:clamp(18px,5cqw,26px);text-shadow:0 0 8px rgba(255,240,180,.7);transition:opacity 1s}
+.zzz i{position:absolute;font-style:normal;animation:zz 3s ease-out infinite;opacity:0}
+.zzz i:nth-child(2){animation-delay:1s;font-size:1.25em}.zzz i:nth-child(3){animation-delay:2s;font-size:1.5em}
+@keyframes zz{0%{opacity:0;transform:translate(0,10px)}30%{opacity:1}100%{opacity:0;transform:translate(26px,-30px)}}
+.morning .zzz{opacity:0}
+/* 해님: 언덕 뒤에서 올라오도록 언덕 능선 모양대로 가림 */
+.sunclip{position:absolute;inset:0;clip-path:polygon(0 0,0.0% 65.00%,18.5% 64.48%,27.8% 65.42%,30.6% 65.52%,36.1% 64.22%,38.9% 63.85%,41.7% 63.59%,44.4% 63.54%,47.2% 63.85%,50.0% 64.27%,52.8% 64.90%,55.6% 65.52%,58.3% 66.20%,61.1% 66.46%,63.9% 66.20%,66.7% 66.15%,69.4% 66.35%,73.1% 66.77%,78.7% 64.69%,83.3% 63.33%,88.0% 62.34%,92.6% 61.93%,100.0% 61.93%,100% 0);pointer-events:none}
+.sunwrap{position:absolute;left:52%;top:33.54%;width:44%;transform:translate(-50%,120%) scale(.7);opacity:0}
+.sunwrap.up{animation:sunup 2.8s cubic-bezier(.3,.55,.25,1) forwards}
+@keyframes sunup{0%{opacity:1;transform:translate(-50%,120%) scale(.7)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.sunwrap img{display:block;width:100%;animation:sunbob 3s ease-in-out infinite;filter:drop-shadow(0 0 18px rgba(255,214,110,.8))}
+@keyframes sunbob{50%{transform:translateY(-3%) rotate(4deg) scale(1.03)}}
+.glow{position:absolute;left:52%;top:33.5%;width:120%;aspect-ratio:1;transform:translate(-50%,-50%) scale(.3);border-radius:50%;background:radial-gradient(rgba(255,240,190,.9),rgba(255,214,150,.45) 35%,rgba(255,200,170,0) 68%);opacity:0;pointer-events:none}
+.glow.on{transition:opacity 2.8s ease-in-out,transform 3.2s cubic-bezier(.3,.55,.25,1);opacity:1;transform:translate(-50%,-50%) scale(1)}
+/* 양 */
+.sh{position:absolute;width:var(--w);pointer-events:none}
+.sh .b{position:absolute;left:0;bottom:0;width:100%;transform-origin:50% 100%}
+.pic{display:block;position:relative;width:100%}
+.pic img{display:block;width:100%;height:auto}
+.pic{transition:transform .6s ease-in-out}
+.br{position:relative;transform-origin:50% 100%}
+.flip .pic{transform:scaleX(-1)}
+.pic.old{position:absolute;left:0;bottom:0}
+/* 꾸벅꾸벅 졸기 (걷기·숨쉬기·인사는 아래 스크립트에서 이어지게 그림) */
+.pic .hd{transition:transform 1s ease-in-out}.pic .shut{transition:opacity .5s ease-in-out}
+.doze .hd{transform:translate(1%,3%) rotate(11deg)}.sh.doze .shut{opacity:1}
+/* 고개 숙여 인사: 몸은 그대로, 머리만 목을 축으로 숙였다 듦 */
+.pic .hd{position:absolute;inset:0;transform-origin:52% 54%}
+.pic .hd img{position:absolute;inset:0}
+.pic .bd{transform-origin:50% 100%}
+.pic .shut{opacity:0}
+.sh .shadow{position:absolute;left:12%;right:12%;bottom:-3%;height:9%;border-radius:50%;background:rgba(20,20,60,.28);filter:blur(3px)}
+.morning .sh .shadow{background:rgba(120,90,110,.25)}
+.bubble{position:absolute;left:50%;bottom:96%;transform:translateX(-50%);background:#fff;border-radius:999px;padding:.35em .85em;font-size:clamp(15px,4.4cqw,22px);white-space:nowrap;box-shadow:0 4px 0 rgba(74,54,64,.14);color:#5a3d4a;z-index:5;animation:bin .45s cubic-bezier(.25,1.2,.4,1)}
+.bubble::after{content:"";position:absolute;left:50%;top:100%;margin-left:-7px;border:7px solid transparent;border-top-color:#fff}
+.bubble span{display:inline-block;animation:wob .6s ease-in-out infinite alternate}
+.bubble.out{transition:.5s ease-in-out;opacity:0;transform:translate(-50%,-12px)}
+@keyframes bin{from{opacity:0;transform:translate(-50%,8px) scale(.75)}}
+@keyframes wob{from{transform:translateY(0) rotate(-6deg)}to{transform:translateY(-4px) rotate(6deg)}}
+.boing{position:absolute;color:#fff6d0;font-size:clamp(18px,5cqw,24px);font-family:'Gaegu',sans-serif;text-shadow:0 2px 0 rgba(30,30,80,.5);transform:translate(-50%,0);animation:boing .7s ease-out forwards;pointer-events:none;z-index:7}
+@keyframes boing{from{opacity:0;transform:translate(-50%,10px)}30%{opacity:1}to{opacity:0;transform:translate(-50%,-34px)}}
+/* 글자 */
+.count{position:absolute;left:0;right:0;top:29%;text-align:center;color:#fff3c4;font-size:clamp(34px,10cqw,56px);line-height:1.1;z-index:6;text-shadow:0 0 14px rgba(255,236,170,.55),0 3px 0 rgba(30,30,80,.35);transition:opacity .8s}
+.count b{font-weight:400;display:inline-block;min-width:2.4ch}
+.count.bump b{animation:bump .45s ease-in-out}
+@keyframes bump{40%{transform:scale(1.14)}}
+.morning .count{opacity:0}
+.hint{position:absolute;left:0;right:0;top:calc(29% + clamp(50px,14cqw,76px));text-align:center;color:#e8e6ff;font-size:clamp(18px,5.2cqw,26px);z-index:6;transition:opacity .5s;text-shadow:0 2px 0 rgba(30,30,80,.4)}
+.hint small{display:block;font-size:.62em;opacity:.8;margin-top:6px}
+.tapme{display:inline-block;margin-top:10px;font-size:.74em;padding:.35em .9em;border-radius:999px;background:rgba(255,255,255,.16);animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.08);background:rgba(255,255,255,.28)}}
+.wake{position:absolute;left:0;right:0;top:50%;text-align:center;font-size:clamp(26px,8cqw,42px);color:#ff7a59;-webkit-text-stroke:4px #fff;paint-order:stroke;z-index:9;animation:rise .8s cubic-bezier(.25,.7,.3,1) both}
+.wake.out{transition:.8s ease-in-out;opacity:0;transform:translateY(-16px)}
+.onomato{position:absolute;left:50%;top:8%;transform:translateX(-50%);font-size:clamp(36px,11cqw,62px);color:#ff8a3d;-webkit-text-stroke:5px #fff;paint-order:stroke;white-space:nowrap;z-index:20;text-shadow:0 5px 0 rgba(255,138,61,.25)}
+.onomato span{display:inline-block;animation:rise .7s cubic-bezier(.25,1.15,.4,1) both}
+.onomato.out{transition:.8s ease-in-out;opacity:0;transform:translate(-50%,-20px)}
+@keyframes rise{from{transform:translateY(24px);opacity:0}}
+.spark{position:fixed;width:10px;height:10px;border-radius:50%;pointer-events:none;z-index:50;animation:spark 1s ease-out forwards}
+.spark.st{border-radius:0;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);width:16px;height:16px}
+@keyframes spark{0%{transform:translate(-50%,-50%) scale(.4)}60%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(0);opacity:0}}
+.snd{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;z-index:60;font:inherit;font-size:14px;border:0;border-radius:999px;padding:8px 14px;min-height:40px;background:rgba(255,255,255,.75);color:#5a3d4a;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+/* 마무리 */
+.finale{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:max(7%,52px) 18px max(18px,env(safe-area-inset-bottom));z-index:30;pointer-events:none;text-align:center}
+.finale>*{pointer-events:auto}
+.finale .year{margin:0;font-size:clamp(15px,4cqw,20px);opacity:0;transform:translateY(10px);transition:.9s ease-out;color:#8a4f3a;background:rgba(255,255,255,.55);padding:.2em .8em;border-radius:999px}
+.finale .greet{margin:.25em 0 0;font-weight:400;font-size:clamp(26px,9cqw,60px);line-height:1.15;word-break:keep-all;color:#fff;-webkit-text-stroke:6px #ff7a59;paint-order:stroke;text-shadow:0 6px 0 rgba(255,122,89,.3)}
+.finale .greet{opacity:0;transform:translateY(26px);transition:opacity 1.2s .15s ease-out,transform 1.4s .15s cubic-bezier(.2,.7,.3,1)}
+.finale.in .greet{opacity:1;transform:none}
+.finale.in .year{opacity:1;transform:none}
+.finale .lw{position:relative;margin-top:auto;max-width:100%}
+/* 편지: 시안 1번(노란 형광펜) */
+.finale .letter{font-family:'Letter','Jua','Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#3a2e36;-webkit-text-stroke:.026em currentColor;background:rgba(255,255,255,.93);border-radius:1.28em;padding:1em .9em .62em;font-size:3.5cqw;line-height:1.53;white-space:nowrap;box-shadow:0 .4em .95em rgba(60,45,60,.24);opacity:0;transform:translateY(70px);transition:opacity .9s ease-out,transform 1.2s cubic-bezier(.25,.8,.35,1)}
+.finale.land .letter{opacity:1;transform:none}
+.finale .peek{position:absolute;bottom:calc(100% - 8px);width:27%;left:0;pointer-events:none;transform-origin:0 0;z-index:2}
+.finale .peek .pic{aspect-ratio:503/554}
+.finale .p2{left:auto;right:14%;width:17%}.finale .p3{left:auto;right:0;width:14%}
+.finale .letter p{margin:0}
+.finale .letter p+p{margin-top:.5em}
+.finale .letter .sign{text-align:right;margin:.5em 1.3em 0 0;line-height:1;font-size:1.11em;color:#14264d;-webkit-text-stroke:.04em currentColor}
+.finale .sign b{display:inline-block;font-weight:400;font-size:2.2em;line-height:.98;padding:0 .24em;margin-right:.02em;-webkit-text-stroke:.05em currentColor;background:#ffd83d;border-radius:.11em}
+.finale .again{margin-top:10px;font:inherit;font-size:16px;border:0;border-radius:999px;padding:10px 22px;min-height:44px;background:#ff8a5c;color:#fff;box-shadow:0 4px 0 #e0623a;opacity:0;transition:.8s 1.4s}
+.finale.land .again{opacity:1}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style></head><body>
+<div class="stage" id="stage">
+  <div class="art" id="art">
+    <img class="bg" src="img/bg_night.webp" alt="">
+    <div class="shade"></div>
+    <div class="glow" id="glow"></div>
+    <div class="sunclip"><div class="sunwrap" id="sun"><img src="img/sun.webp" alt=""></div></div>
+    <img class="bg day" src="img/bg_morning.webp" alt="" id="day">
+    <div class="zzz" aria-hidden="true"><i>z</i><i>z</i><i>Z</i></div>
+  </div>
+  <div class="count" id="count">양 <b id="num">0</b>마리</div>
+  <div class="hint" id="hint">잠이 안 와요… 양을 세어 볼까요?<br><span class="tapme">화면을 톡 눌러 보세요</span></div>
+</div>
+<script>
+const IMG = { jump: 'img/sheep_jump.webp', stand: 'img/sheep_stand.webp', sleepy: 'img/sheep_sleepy.webp', bleat: 'img/sheep_bleat.webp' };
+const LAYER = { body: 'img/sheep_body.webp', head: 'img/sheep_head.webp', shut: 'img/sheep_nod.webp' }; /* 서 있는 양은 몸·머리·눈 감은 머리로 나눔 */
+[...Object.values(IMG), ...Object.values(LAYER)].forEach(s => { const i = new Image(); i.src = s; });
+const stage = document.getElementById('stage'), art = document.getElementById('art');
+const num = document.getElementById('num'), count = document.getElementById('count'), hint = document.getElementById('hint');
+/* 해 그림이 아침 배경 위로 보이도록: 해 레이어를 아침 배경 위로 올림 */
+art.appendChild(document.querySelector('.glow')); art.appendChild(document.querySelector('.sunclip'));
+
+/* 효과음 (녹음 파일, 출처: SOUND_CREDITS.md) */
+const SFX = {
+  ctx: null, on: true, master: null, buf: {}, raw: {},
+  bgm: 'bgm', bgmVol: .34, bgmLoop: [29.790, 95.619], music: null, /* bgm: sound 폴더의 배경음악 이름(확장자 빼고). 비우면 배경음악 없이 동작. bgmLoop: 되풀이할 구간(초). 끝과 처음이 이어지게 다듬어 둠 */
+  get(k) {
+    this.raw[k] = fetch(`sound/${k}.mp3`).then(r => r.ok ? r.arrayBuffer() : null).catch(() => null);
+    if (this.ctx) this.decode(k);
+  },
+  load() {
+    ['sheep', 'boing', 'twinkle'].forEach(k => this.get(k));
+    /* 배경음악은 커서 그림이 다 뜬 다음에 받음. 먼저 눌러도 카드는 그대로 가고, 받아지면 이어서 시작 */
+    if (this.bgm) addEventListener('load', () => this.get(this.bgm));
+  },
+  decode(k) {
+    this.raw[k].then(a => a && this.ctx.decodeAudioData(a, b => { this.buf[k] = b; if (k === this.bgm) this.startMusic(); }, () => {})).catch(() => {});
+  },
+  init() {
+    if (!this.ctx) {
+      try {
+        this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+        this.master = this.ctx.createGain(); this.master.gain.value = .9; this.master.connect(this.ctx.destination);
+        Object.keys(this.raw).forEach(k => this.decode(k));
+      } catch (e) { this.ctx = null; }
+    }
+    if (this.ctx && this.ctx.state !== 'running') this.ctx.resume().catch(() => {});
+  },
+  startMusic() { /* 처음 톡 누른 뒤 작게 깔고 되풀이 */
+    const c = this.ctx, src = c.createBufferSource();
+    this.music = c.createGain(); this.music.gain.value = 0;
+    src.buffer = this.buf[this.bgm]; src.loop = true; [src.loopStart, src.loopEnd] = this.bgmLoop;
+    src.connect(this.music).connect(c.destination); src.start();
+    this.fadeMusic(2);
+  },
+  fadeMusic(sec = .3) {
+    if (!this.music) return;
+    const g = this.music.gain, t = this.ctx.currentTime;
+    g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(this.on ? this.bgmVol : 0, t + sec);
+  },
+  play(k, rate = 1, vol = 1, dur) {
+    if (!this.on || !this.ctx || !this.buf[k]) return;
+    const c = this.ctx, t = c.currentTime, src = c.createBufferSource(), g = c.createGain();
+    src.buffer = this.buf[k]; src.playbackRate.value = rate;
+    const len = Math.min(dur || Infinity, src.buffer.duration / rate);
+    g.gain.setValueAtTime(vol, t); g.gain.setValueAtTime(vol, t + len * .75); g.gain.linearRampToValueAtTime(0, t + len);
+    src.connect(g).connect(this.master); src.start(t); src.stop(t + len + .02);
+  },
+  bleat(p = 1, dur = 1) { this.play('sheep', p, .9, Math.max(dur, .7)); },
+  jump() { this.play('boing', 1.1, .55, .7); },
+  tick(p = 1) { this.play('boing', p, .22, .14); },
+  chime() { this.play('twinkle', 1, 1); }
+};
+SFX.load();
+(function soundButton() {
+  const b = document.createElement('button');
+  b.className = 'snd'; b.type = 'button'; b.setAttribute('aria-label', '소리 켜기·끄기');
+  const draw = () => b.textContent = SFX.on ? '소리 켬' : '소리 끔';
+  draw();
+  b.addEventListener('pointerdown', e => e.stopPropagation());
+  b.addEventListener('click', e => { e.stopPropagation(); SFX.on = !SFX.on; SFX.init(); SFX.fadeMusic(); draw(); });
+  document.body.appendChild(b);
+})();
+/* 다른 화면으로 가면 소리 멈춤, 돌아오면 이어서 */
+document.addEventListener('visibilitychange', () => {
+  if (SFX.ctx) (document.hidden ? SFX.ctx.suspend() : SFX.ctx.resume()).catch(() => {});
+});
+
+/* 도우미 */
+const A = () => art.getBoundingClientRect();
+function pic(kind) {
+  if (kind !== 'stand') return `<span class="pic"><img src="${IMG[kind]}" alt=""></span>`;
+  return `<span class="pic"><img class="bd" src="${LAYER.body}" alt=""><span class="hd"><img src="${LAYER.head}" alt=""><img class="shut" src="${LAYER.shut}" alt=""></span></span>`;
+}
+const later = (ms, fn) => setTimeout(fn, ms);
+const ease = t => (t = Math.max(0, Math.min(1, t)), t * t * (3 - 2 * t));
+function makeSheep(kind, w, x, y, cls = '') { /* x,y = 발 위치(그림 기준 %) */
+  const el = document.createElement('div');
+  el.className = 'sh ' + cls; el.style.setProperty('--w', w + '%'); el.style.left = x + '%'; el.style.top = y + '%';
+  el.innerHTML = `<div class="b"><div class="shadow"></div><div class="br">${pic(kind)}</div></div>`;
+  el.style.transform = 'translate(-50%,0)';
+  art.appendChild(el); return el;
+}
+/* 숨쉬기는 등장부터 끝까지 한 번도 끊기지 않음 */
+function breathe(el, phase = 0) {
+  el.querySelector('.br').animate([{ transform: 'scale(1)' }, { transform: 'scale(1.014,.984)' }, { transform: 'scale(1)' }], { duration: 2800, delay: -phase, iterations: Infinity, easing: 'ease-in-out' });
+}
+function setKind(el, kind) { /* 살짝 움츠렸다 펴는 사이에 다음 자세로 넘어감 */
+  el.querySelector('.b').animate([
+    { transform: 'scale(1)', easing: 'ease-in-out' }, { transform: 'scale(1.05,.93)', offset: .4, easing: 'ease-in-out' },
+    { transform: 'scale(.985,1.02)', offset: .75, easing: 'ease-in-out' }, { transform: 'scale(1)' }], { duration: 700 });
+  const old = el.querySelector('.pic:not(.old)');
+  old.insertAdjacentHTML('beforebegin', pic(kind)); old.classList.add('old');
+  old.previousElementSibling.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, delay: 140, fill: 'backwards', easing: 'ease-in-out' });
+  old.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 170, delay: 250, fill: 'both', easing: 'ease-in-out' }).onfinish = () => old.remove();
+}
+/* 화면 왼쪽 밖에서 길을 따라 걸어옴: 느려지는 만큼 발걸음도 작아지다 멈춤 */
+function walkIn(el, x, dur, delay) {
+  const from = -28, a = .5, v = 1 / (a + (1 - a) / 2), N = 110, go = [], bob = [];
+  for (let k = 0; k <= N; k++) {
+    const t = k / N, u = Math.max(0, t - a), e = v * (t < a ? t : a + u - u * u / (2 * (1 - a)));
+    const amp = Math.sqrt(1 - u / (1 - a)) * (t < 1 ? 1 : 0), ph = (x - from) * e / 16 * Math.PI * 2;
+    go.push({ left: from + (x - from) * e + '%' });
+    bob.push({ transform: `translateY(${-4.2 * amp * (.5 - .5 * Math.cos(ph * 2))}%) rotate(${2.6 * amp * Math.sin(ph)}deg)` });
+  }
+  el.animate(go, { duration: dur, delay, fill: 'backwards' });
+  el.querySelector('.b').animate(bob, { duration: dur, delay, fill: 'backwards' });
+}
+/* 제자리에서 살짝 뛰며 돌아서기 */
+function turn(el) {
+  el.classList.add('flip');
+  el.querySelector('.b').animate([{ transform: 'none', easing: 'ease-out' }, { transform: 'translateY(-7%)', offset: .5, easing: 'ease-in' }, { transform: 'none' }], { duration: 600 });
+}
+/* 고개 숙여 인사: 숙이고 드는 속도가 부드럽게 이어짐. 한 번 또는 period(ms)마다 되풀이 */
+function bow(root, delay = 0, period = 0) {
+  const D = 2100, T = period || D, N = 60, hd = [], sh = [], bd = [];
+  for (let k = 0; k <= N; k++) {
+    const t = k / N * T / D, s = ease(t / .42) * (1 - ease((t - .56) / .44)), o = k / N;
+    hd.push({ offset: o, transform: `translate(${2 * s}%,${7 * s}%) rotate(${28 * s}deg)` });
+    sh.push({ offset: o, opacity: ease((s - .3) / .3) });
+    bd.push({ offset: o, transform: `scale(${1 + .02 * s},${1 - .03 * s})` });
+  }
+  const opt = { duration: T, delay, iterations: period ? Infinity : 1 };
+  root.querySelector('.hd').animate(hd, opt); root.querySelector('.shut').animate(sh, opt); root.querySelector('.bd').animate(bd, opt);
+}
+function bubble(el, text, ms = 1500) {
+  const b = document.createElement('div'); b.className = 'bubble';
+  b.innerHTML = [...text].map((c, i) => `<span style="animation-delay:${i * 55}ms">${c === ' ' ? '&nbsp;' : c}</span>`).join('');
+  el.querySelector('.b').appendChild(b);
+  later(ms, () => b.classList.add('out')); later(ms + 550, () => b.remove());
+}
+function sparkle(x, y, n = 12) {
+  const colors = ['#ffd36e', '#ff9db3', '#9ad7ff', '#fff', '#ffe9a8'];
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement('i'); s.className = 'spark' + (i % 3 === 0 ? ' st' : '');
+    const a = Math.random() * Math.PI * 2, d = 50 + Math.random() * 90;
+    s.style.cssText = `left:${x}px;top:${y}px;--dx:${Math.cos(a) * d}px;--dy:${Math.sin(a) * d}px;background:${colors[i % colors.length]};animation-delay:${Math.random() * 150}ms`;
+    document.body.appendChild(s); setTimeout(() => s.remove(), 1300);
+  }
+}
+function onomato(text) {
+  const d = document.createElement('div'); d.className = 'onomato';
+  d.innerHTML = [...text].map((c, i) => `<span style="animation-delay:${i * 80}ms">${c}</span>`).join('');
+  stage.appendChild(d); later(1500, () => d.classList.add('out')); later(2400, () => d.remove());
+}
+
+/* 별 */
+for (let i = 0; i < 36; i++) {
+  const s = document.createElement('i'); s.className = 'star';
+  s.style.cssText = `--s:${2 + Math.random() * 3}px;left:${Math.random() * 100}%;top:${3 + Math.random() * 50}%;animation-delay:${-Math.random() * 3}s`;
+  art.insertBefore(s, document.getElementById('day'));
+}
+
+/* 울타리 넘는 양: 길에서 달려와 울타리 왼쪽 끝을 폴짝 넘어 오른쪽으로 */
+let n = 0, taps = 0, mode = 'tap';
+function setNum(v) { n = v; num.textContent = v; count.classList.remove('bump'); void count.offsetWidth; count.classList.add('bump'); }
+function jump(dur = 1700, scale = 1, quiet = false, dy = 0) {
+  const w = 30 * scale, el = makeSheep('jump', w, 0, 0);
+  el.style.left = '0'; el.style.top = '0'; el.style.zIndex = 4;
+  const kf = [];
+  for (let k = 0; k <= 60; k++) {
+    const t = k / 60, x = -20 + 140 * t;
+    const u = Math.max(0, (t - .3) / .7);
+    const y = 86 + dy + (74 - 86) * u - 74 * u * (1 - u) - Math.abs(Math.sin(t * 34)) * 1.2 * (1 - ease((t - .18) / .12));
+    const rot = ease((t - .22) / .16) * (-12 + 21 * u);
+    kf.push({ left: x + '%', top: y + '%', transform: `translate(-50%,-100%) rotate(${rot}deg)`, offset: t });
+  }
+  el.style.transform = 'translate(-50%,-100%)';
+  el.querySelector('.b').style.position = 'relative';
+  const an = el.animate(kf, { duration: dur, easing: 'linear', fill: 'forwards' });
+  an.onfinish = () => el.remove();
+  if (!quiet) {
+    setTimeout(() => { SFX.jump(); const r = el.getBoundingClientRect(), sr = stage.getBoundingClientRect(), b = document.createElement('div'); b.className = 'boing'; b.textContent = '폴짝!'; b.style.left = (r.left - sr.left + r.width * .5) + 'px'; b.style.top = (r.top - sr.top - 10) + 'px'; stage.appendChild(b); setTimeout(() => b.remove(), 800); }, dur * .36);
+    setTimeout(() => SFX.bleat(.95 + Math.random() * .4, .6), dur * .45);
+  }
+  return dur * .55;
+}
+stage.addEventListener('pointerdown', () => {
+  SFX.init();
+  if (mode !== 'tap') return;
+  taps++;
+  const t = jump();
+  setTimeout(() => setNum(n + 1), t);
+  if (taps === 1) { mode = 'auto'; hint.style.opacity = 0; later(450, () => { hint.innerHTML = '양 한 마리… 음냐… 졸려…<small>양들이 알아서 넘어가요</small>'; hint.style.opacity = 1; }); later(900, flood); }
+});
+/* 양 떼: 드문드문 → 우르르 → 다시 드문드문. 다 지나가기 전에 마지막 세 마리가 뒤따라 걸어 들어옴 */
+function flood() {
+  const start = n, end = 2027, D = 3200, t0 = performance.now();
+  let next = 0, beat = 0, led = false;
+  later(1100, () => { hint.style.opacity = 0; });
+  (function step(now) {
+    const ms = now - t0, p = Math.max(0, Math.min(1, ms / D)), rush = Math.sin(Math.PI * Math.min(1, p * 1.05));
+    num.textContent = Math.round(start + (end - start) * ease(p));
+    if (ms >= next && p < .86) {
+      next = ms + 360 - 240 * rush;
+      jump(1750 - 650 * rush + Math.random() * 250, .5 + Math.random() * .35, true, Math.random() * 6 - 3);
+    }
+    if (ms >= beat && p < .92) { beat = ms + 170; SFX.tick(1.6 + Math.random()); }
+    if (!led && p > .58) { led = true; family(); }
+    if (p < 1) requestAnimationFrame(step); else setNum(end);
+  })(t0);
+}
+/* 마지막 세 마리: 양 떼를 뒤따라 걸어옴 → 졸음 → 하품하는 사이 날이 밝음 → 인사 → 그대로 편지 위로.
+   앞 동작이 끝나기 전에 다음 동작이 시작되게 겹쳐 둠 */
+function family() {
+  mode = 'end';
+  const s = makeSheep('stand', 40, 29, 94), f1 = makeSheep('stand', 20, 60, 93), f2 = makeSheep('stand', 17, 79, 91), all = [s, f1, f2];
+  s.style.zIndex = 6; f1.style.zIndex = 5; f2.style.zIndex = 4;
+  all.forEach((x, i) => breathe(x, i * 900));
+  walkIn(f2, 79, 2700, 0); walkIn(f1, 60, 2600, 300); walkIn(s, 29, 2300, 800);
+  later(2650, () => turn(f2)); later(2850, () => turn(f1));
+  later(2900, () => f2.classList.add('doze')); later(3150, () => f1.classList.add('doze'));
+  later(3000, () => { setKind(s, 'sleepy'); SFX.bleat(.75, 1.1); });
+  later(3200, () => bubble(s, '매애애애애~ (하품)'));
+  later(3700, () => { document.body.classList.add('morning'); stage.classList.add('morning'); });
+  later(4500, () => {
+    const w = document.createElement('div'); w.className = 'wake'; w.textContent = '어? 날이 밝았다!'; stage.appendChild(w);
+    later(1500, () => w.classList.add('out')); later(2400, () => w.remove());
+  });
+  later(4600, () => { document.getElementById('glow').classList.add('on'); document.getElementById('sun').classList.add('up'); });
+  later(4700, () => f1.classList.remove('doze')); later(5000, () => f2.classList.remove('doze'));
+  later(4900, () => setKind(s, 'bleat'));
+  later(5250, () => { bubble(s, '매애애애~!'); SFX.bleat(1.15); });
+  later(5500, () => { SFX.chime(); onomato('뾰로로롱~'); });
+  later(5650, () => { bubble(f1, '매~'); SFX.bleat(1.45, .45); });
+  later(6000, () => { bubble(f2, '매애~'); SFX.bleat(1.6, .45); });
+  later(6100, () => { const r = document.getElementById('sun').getBoundingClientRect(); sparkle(r.left + r.width / 2, r.top + r.height / 2, 26); });
+  /* 셋이 나란히 고개 숙여 인사 */
+  later(6700, () => setKind(s, 'stand'));
+  later(7050, () => all.forEach((x, i) => bow(x, i * 140)));
+  later(7450, () => bubble(s, '꾸벅~', 900));
+  later(7900, () => finale(all));
+}
+const LETTER = `몽글몽글 양의 해, 2027년이 밝았어요.<br>
+지난 한 해도 정말 애 많이 쓰셨어요.<br>
+바쁜 날도, 마음처럼 안 되는 날도 있었지만<br>
+묵묵히 여기까지 오신 것만으로도 충분히 잘해내신 거예요.</p>
+<p>새해에는 잠 못 들고 양 세는 밤보다<br>
+눕자마자 스르르 잠드는 밤이 더 많았으면 좋겠어요.<br>
+아침은 조금 더 가볍게,<br>
+하루는 조금 더 자주 웃으며 보내셨으면 해요.</p>
+<p>몸도 마음도 늘 건강하시고,<br>
+양털처럼 포근하고 따뜻한 한 해<br>
+보내시길 진심으로 바라요.`;
+function finale(flock) {
+  const f = document.createElement('div'); f.className = 'finale';
+  f.innerHTML = `<p class="year">2027 정미년 · 양의 해</p>
+    <h1 class="greet">새해 복 많이 받으세요</h1>
+    <div class="lw"><div class="letter"><p>${LETTER}</p><p class="sign"><b>정수훈</b> 드림</p></div><div class="peek"></div><div class="peek p2 flip"></div><div class="peek p3 flip"></div></div>
+    <button class="again" type="button">다시 보기</button>`;
+  stage.appendChild(f);
+  void f.offsetWidth; f.classList.add('in');
+  /* 고개를 드는 양부터 차례로 그 자리에서 폴짝, 올라오는 편지 위로 옮겨 감 */
+  later(750, () => f.classList.add('land'));
+  f.querySelectorAll('.peek').forEach((p, i) => later(850 + i * 160, () => {
+    const el = flock[i], body = el.querySelector('.br'), a = body.getBoundingClientRect(), T = 1150;
+    el.querySelectorAll('.bubble').forEach(b => b.classList.add('out'));
+    body.parentNode.style.height = body.offsetHeight + 'px'; /* 그림자·말풍선 자리 유지 */
+    p.appendChild(body);
+    const b = p.getBoundingClientRect(), dx = a.left - b.left, dy = a.top - b.top, k = a.width / b.width, hop = stage.clientHeight * .05, kf = [];
+    for (let j = 0; j <= 48; j++) {
+      const t = j / 48, e = 1 - ease(t);
+      kf.push({ transform: `translate(${dx * e}px,${dy * e - hop * 4 * t * (1 - t)}px) scale(${1 + (k - 1) * e})` });
+    }
+    p.animate(kf, { duration: T, fill: 'backwards' });
+    el.querySelector('.shadow').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, fill: 'forwards' });
+    /* 사뿐히 내려앉기 */
+    body.querySelector('.pic').parentNode.animate([{ transform: 'scale(1)', easing: 'ease-out' }, { transform: 'scale(1.05,.92)', offset: .35, easing: 'ease-in-out' }, { transform: 'scale(1)' }], { duration: 600, delay: T - 90 });
+    bow(body, T + 900, 5200);
+    later(T + 1000, () => el.remove());
+  }));
+  f.querySelector('.again').addEventListener('click', e => { e.stopPropagation(); location.reload(); });
+}
+</script></body></html>

@@ -27,8 +27,6 @@ body.morning{background:#f3c9cf}
 .bg{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
 .bg.day{opacity:0;transition:opacity 3.4s ease-in-out}
 .morning .bg.day{opacity:1}
-.shade{position:absolute;inset:0;background:linear-gradient(rgba(40,40,110,0) 0%,rgba(40,40,110,.12) 45%,rgba(30,34,100,.42) 70%,rgba(24,28,80,.55) 100%);mix-blend-mode:multiply;transition:opacity 3.4s ease-in-out}
-.morning .shade{opacity:0}
 .star{position:absolute;width:var(--s);height:var(--s);background:#fff7cf;border-radius:50%;box-shadow:0 0 6px 1px #fff3b0;animation:tw 2.4s ease-in-out infinite alternate;transition:opacity 1.6s}
 .morning .star{opacity:0!important}
 @keyframes tw{from{opacity:.2}to{opacity:1}}
@@ -37,24 +35,25 @@ body.morning{background:#f3c9cf}
 .zzz i:nth-child(2){animation-delay:1s;font-size:1.25em}.zzz i:nth-child(3){animation-delay:2s;font-size:1.5em}
 @keyframes zz{0%{opacity:0;transform:translate(0,10px)}30%{opacity:1}100%{opacity:0;transform:translate(26px,-30px)}}
 .morning .zzz{opacity:0}
-/* 해님: 언덕 뒤에서 올라오도록 언덕 능선 모양대로 가림 */
-.sunclip{position:absolute;inset:0;clip-path:polygon(0 0,0.0% 65.00%,18.5% 64.48%,27.8% 65.42%,30.6% 65.52%,36.1% 64.22%,38.9% 63.85%,41.7% 63.59%,44.4% 63.54%,47.2% 63.85%,50.0% 64.27%,52.8% 64.90%,55.6% 65.52%,58.3% 66.20%,61.1% 66.46%,63.9% 66.20%,66.7% 66.15%,69.4% 66.35%,73.1% 66.77%,78.7% 64.69%,83.3% 63.33%,88.0% 62.34%,92.6% 61.93%,100.0% 61.93%,100% 0);pointer-events:none}
+/* 해님: 언덕 뒤에서 올라오도록 배경의 언덕 아래쪽을 해 앞에 한 겹 더 깖 */
+.bg.hill{clip-path:polygon(0.0% 65.00%,18.5% 64.48%,27.8% 65.42%,30.6% 65.52%,36.1% 64.22%,38.9% 63.85%,41.7% 63.59%,44.4% 63.54%,47.2% 63.85%,50.0% 64.27%,52.8% 64.90%,55.6% 65.52%,58.3% 66.20%,61.1% 66.46%,63.9% 66.20%,66.7% 66.15%,69.4% 66.35%,73.1% 66.77%,78.7% 64.69%,83.3% 63.33%,88.0% 62.34%,92.6% 61.93%,100.0% 61.93%,100% 100%,0 100%)}
+.bg.day{will-change:opacity}
 .sunwrap{position:absolute;left:52%;top:33.54%;width:44%;transform:translate(-50%,120%) scale(.7);opacity:0}
 .sunwrap.up{animation:sunup 2.8s cubic-bezier(.3,.55,.25,1) forwards}
 @keyframes sunup{0%{opacity:1;transform:translate(-50%,120%) scale(.7)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
-.sunwrap img{display:block;width:100%;animation:sunbob 3s ease-in-out infinite;filter:drop-shadow(0 0 18px rgba(255,214,110,.8))}
+.sunwrap img{display:block;width:100%;animation:sunbob 3s ease-in-out infinite}
+.sunwrap::before{content:"";position:absolute;inset:-14%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,214,110,.85) 62%,rgba(255,214,110,0))}
 @keyframes sunbob{50%{transform:translateY(-3%) rotate(4deg) scale(1.03)}}
 .glow{position:absolute;left:52%;top:33.5%;width:120%;aspect-ratio:1;transform:translate(-50%,-50%) scale(.3);border-radius:50%;background:radial-gradient(rgba(255,240,190,.9),rgba(255,214,150,.45) 35%,rgba(255,200,170,0) 68%);opacity:0;pointer-events:none}
 .glow.on{transition:opacity 2.8s ease-in-out,transform 3.2s cubic-bezier(.3,.55,.25,1);opacity:1;transform:translate(-50%,-50%) scale(1)}
 /* 양 */
-.sh{position:absolute;width:var(--w);pointer-events:none}
+.flock{z-index:31;pointer-events:none}
+.sh{position:absolute;width:var(--w);pointer-events:none;will-change:transform}
 .sh .b{position:absolute;left:0;bottom:0;width:100%;transform-origin:50% 100%}
 .pic{display:block;position:relative;width:100%}
 .pic img{display:block;width:100%;height:auto}
-.pic{transition:transform .6s ease-in-out}
 .br{position:relative;transform-origin:50% 100%}
 .flip .pic{transform:scaleX(-1)}
-.pic.old{position:absolute;left:0;bottom:0}
 /* 꾸벅꾸벅 졸기 (걷기·숨쉬기·인사는 아래 스크립트에서 이어지게 그림) */
 .pic .hd{transition:transform 1s ease-in-out}.pic .shut{transition:opacity .5s ease-in-out}
 .doze .hd{transform:translate(1%,3%) rotate(11deg)}.sh.doze .shut{opacity:1}
@@ -62,9 +61,9 @@ body.morning{background:#f3c9cf}
 .pic .hd{position:absolute;inset:0;transform-origin:52% 54%}
 .pic .hd img{position:absolute;inset:0}
 .pic .bd{transform-origin:50% 100%}
-.pic .shut{opacity:0}
-.sh .shadow{position:absolute;left:12%;right:12%;bottom:-3%;height:9%;border-radius:50%;background:rgba(20,20,60,.28);filter:blur(3px)}
-.morning .sh .shadow{background:rgba(120,90,110,.25)}
+.pic .hd{will-change:transform}
+.pic .shut,.pic .call,.pic .yawn{opacity:0}
+.sh .shadow{position:absolute;left:12%;right:12%;bottom:-3%;height:9%;background:radial-gradient(closest-side,rgba(40,30,70,.36),rgba(40,30,70,.2) 55%,rgba(40,30,70,0))}
 .bubble{position:absolute;left:50%;bottom:96%;transform:translateX(-50%);background:#fff;border-radius:999px;padding:.35em .85em;font-size:clamp(15px,4.4cqw,22px);white-space:nowrap;box-shadow:0 4px 0 rgba(74,54,64,.14);color:#5a3d4a;z-index:5;animation:bin .45s cubic-bezier(.25,1.2,.4,1)}
 .bubble::after{content:"";position:absolute;left:50%;top:100%;margin-left:-7px;border:7px solid transparent;border-top-color:#fff}
 .bubble span{display:inline-block;animation:wob .6s ease-in-out infinite alternate}
@@ -106,7 +105,7 @@ body.morning{background:#f3c9cf}
 .finale .letter{font-family:'Letter','Jua','Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#3a2e36;-webkit-text-stroke:.026em currentColor;background:rgba(255,255,255,.93);border-radius:1.28em;padding:1em .9em .62em;font-size:3.5cqw;line-height:1.53;white-space:nowrap;box-shadow:0 .4em .95em rgba(60,45,60,.24);opacity:0;transform:translateY(70px);transition:opacity .9s ease-out,transform 1.2s cubic-bezier(.25,.8,.35,1)}
 .finale.land .letter{opacity:1;transform:none}
 .finale .peek{position:absolute;bottom:calc(100% - 8px);width:27%;left:0;pointer-events:none;transform-origin:0 0;z-index:2}
-.finale .peek .pic{aspect-ratio:503/554}
+.finale .peek{aspect-ratio:503/554}
 .finale .p2{left:auto;right:14%;width:17%}.finale .p3{left:auto;right:0;width:14%}
 .finale .letter p{margin:0}
 .finale .letter p+p{margin-top:.5em}
@@ -118,25 +117,24 @@ body.morning{background:#f3c9cf}
 </style></head><body>
 <div class="stage" id="stage">
   <div class="art" id="art">
-    <img class="bg" src="img/bg_night.webp" alt="">
-    <div class="shade"></div>
-    <div class="glow" id="glow"></div>
-    <div class="sunclip"><div class="sunwrap" id="sun"><img src="img/sun.webp" alt=""></div></div>
+    <img class="bg" src="img/bg_night_shade.webp" alt="">
     <img class="bg day" src="img/bg_morning.webp" alt="" id="day">
+    <div class="glow" id="glow"></div>
+    <div class="sunwrap" id="sun"><img src="img/sun.webp" alt=""></div>
+    <img class="bg hill" src="img/bg_night_shade.webp" alt=""><img class="bg day hill" src="img/bg_morning.webp" alt="">
     <div class="zzz" aria-hidden="true"><i>z</i><i>z</i><i>Z</i></div>
   </div>
+  <div class="art flock" id="flock"></div>
   <div class="count" id="count">양 <b id="num">0</b>마리</div>
   <div class="hint" id="hint">잠이 안 와요… 양을 세어 볼까요?<br><span class="tapme">화면을 톡 눌러 보세요</span></div>
 </div>
 <script>
-const IMG = { jump: 'img/sheep_jump.webp', stand: 'img/sheep_stand.webp', sleepy: 'img/sheep_sleepy.webp', bleat: 'img/sheep_bleat.webp' };
-const LAYER = { body: 'img/sheep_body.webp', head: 'img/sheep_head.webp', shut: 'img/sheep_nod.webp' }; /* 서 있는 양은 몸·머리·눈 감은 머리로 나눔 */
-[...Object.values(IMG), ...Object.values(LAYER)].forEach(s => { const i = new Image(); i.src = s; });
-const stage = document.getElementById('stage'), art = document.getElementById('art');
+const IMG = { jump: 'img/sheep_jump.webp' };
+/* 서 있는 양은 몸·머리로 나누고, 눈 감은 얼굴·입 크게 벌린 얼굴을 같은 자리에 겹쳐 둠. 그림을 통째로 바꾸지 않아서 끊기지 않음 */
+const LAYER = { body: 'img/sheep_body.webp', head: 'img/sheep_head.webp', shut: 'img/sheep_nod.webp', call: 'img/sheep_call.webp', yawn: 'img/sheep_yawn.webp' };
+const READY = [...Object.values(IMG), ...Object.values(LAYER)].map(s => { const i = new Image(); i.src = s; if (i.decode) i.decode().catch(() => {}); return i; });
+const stage = document.getElementById('stage'), art = document.getElementById('art'), flockBox = document.getElementById('flock');
 const num = document.getElementById('num'), count = document.getElementById('count'), hint = document.getElementById('hint');
-/* 해 그림이 아침 배경 위로 보이도록: 해 레이어를 아침 배경 위로 올림 */
-art.appendChild(document.querySelector('.glow')); art.appendChild(document.querySelector('.sunclip'));
-
 /* 효과음 (녹음 파일, 출처: SOUND_CREDITS.md) */
 const SFX = {
   ctx: null, on: true, master: null, buf: {}, raw: {},
@@ -157,7 +155,10 @@ const SFX = {
     if (!this.ctx) {
       try {
         this.ctx = new (window.AudioContext || window.webkitAudioContext)();
-        this.master = this.ctx.createGain(); this.master.gain.value = .9; this.master.connect(this.ctx.destination);
+        this.master = this.ctx.createGain(); this.master.gain.value = .9; 
+        /* 여러 소리가 겹쳐도 찢어지지 않게 */
+        const lim = this.ctx.createDynamicsCompressor(); lim.threshold.value = -10; lim.ratio.value = 8; lim.attack.value = .004; lim.release.value = .18;
+        this.master.connect(lim).connect(this.ctx.destination);
         Object.keys(this.raw).forEach(k => this.decode(k));
       } catch (e) { this.ctx = null; }
     }
@@ -184,6 +185,17 @@ const SFX = {
     src.connect(g).connect(this.master); src.start(t); src.stop(t + len + .02);
   },
   bleat(p = 1, dur = 1) { this.play('sheep', p, .9, Math.max(dur, .7)); },
+  /* 양 떼 소리: 같은 녹음을 양마다 높이·길이·크기·좌우를 다르게 */
+  flock(size, pan) {
+    if (!this.on || !this.ctx || !this.buf.sheep) return;
+    const c = this.ctx, t = c.currentTime, src = c.createBufferSource(), g = c.createGain(), rate = 1.95 - size * 1.1 + Math.random() * .3;
+    src.buffer = this.buf.sheep; src.playbackRate.setValueAtTime(rate * (.97 + Math.random() * .06), t); src.playbackRate.linearRampToValueAtTime(rate * (.86 + Math.random() * .16), t + .7);
+    const len = Math.min(src.buffer.duration / rate, .5 + Math.random() * .45), vol = .28 + size * .32;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .02); g.gain.setValueAtTime(vol, t + len * .7); g.gain.linearRampToValueAtTime(0, t + len);
+    src.connect(g);
+    if (c.createStereoPanner) { const p = c.createStereoPanner(); p.pan.value = pan; g.connect(p).connect(this.master); } else g.connect(this.master);
+    src.start(t); src.stop(t + len + .02);
+  },
   jump() { this.play('boing', 1.1, .55, .7); },
   tick(p = 1) { this.play('boing', p, .22, .14); },
   chime() { this.play('twinkle', 1, 1); }
@@ -203,51 +215,44 @@ document.addEventListener('visibilitychange', () => {
   if (SFX.ctx) (document.hidden ? SFX.ctx.suspend() : SFX.ctx.resume()).catch(() => {});
 });
 
-/* 도우미 */
-const A = () => art.getBoundingClientRect();
-function pic(kind) {
-  if (kind !== 'stand') return `<span class="pic"><img src="${IMG[kind]}" alt=""></span>`;
-  return `<span class="pic"><img class="bd" src="${LAYER.body}" alt=""><span class="hd"><img src="${LAYER.head}" alt=""><img class="shut" src="${LAYER.shut}" alt=""></span></span>`;
-}
+/* 도우미: 움직임은 모두 transform·opacity로만 해서 화면을 다시 계산하지 않게 함 */
+const PIC = `<span class="pic"><img class="bd" src="${LAYER.body}" alt=""><span class="hd"><img src="${LAYER.head}" alt=""><img class="shut" src="${LAYER.shut}" alt=""><img class="call" src="${LAYER.call}" alt=""><img class="yawn" src="${LAYER.yawn}" alt=""></span></span>`;
 const later = (ms, fn) => setTimeout(fn, ms);
 const ease = t => (t = Math.max(0, Math.min(1, t)), t * t * (3 - 2 * t));
-function makeSheep(kind, w, x, y, cls = '') { /* x,y = 발 위치(그림 기준 %) */
+function makeSheep(w, x, y, cls = '') { /* x,y = 발 위치(그림 기준 %) */
   const el = document.createElement('div');
   el.className = 'sh ' + cls; el.style.setProperty('--w', w + '%'); el.style.left = x + '%'; el.style.top = y + '%';
-  el.innerHTML = `<div class="b"><div class="shadow"></div><div class="br">${pic(kind)}</div></div>`;
-  el.style.transform = 'translate(-50%,0)';
-  art.appendChild(el); return el;
+  el.innerHTML = `<div class="b"><div class="shadow"></div><div class="br">${PIC}</div></div>`;
+  el.style.transform = 'translate(-50%,0)'; el.style.transformOrigin = '50% 0';
+  flockBox.appendChild(el); return el;
 }
 /* 숨쉬기는 등장부터 끝까지 한 번도 끊기지 않음 */
 function breathe(el, phase = 0) {
   el.querySelector('.br').animate([{ transform: 'scale(1)' }, { transform: 'scale(1.014,.984)' }, { transform: 'scale(1)' }], { duration: 2800, delay: -phase, iterations: Infinity, easing: 'ease-in-out' });
 }
-function setKind(el, kind) { /* 살짝 움츠렸다 펴는 사이에 다음 자세로 넘어감 */
-  el.querySelector('.b').animate([
-    { transform: 'scale(1)', easing: 'ease-in-out' }, { transform: 'scale(1.05,.93)', offset: .4, easing: 'ease-in-out' },
-    { transform: 'scale(.985,1.02)', offset: .75, easing: 'ease-in-out' }, { transform: 'scale(1)' }], { duration: 700 });
-  const old = el.querySelector('.pic:not(.old)');
-  old.insertAdjacentHTML('beforebegin', pic(kind)); old.classList.add('old');
-  old.previousElementSibling.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, delay: 140, fill: 'backwards', easing: 'ease-in-out' });
-  old.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 170, delay: 250, fill: 'both', easing: 'ease-in-out' }).onfinish = () => old.remove();
-}
-/* 화면 왼쪽 밖에서 길을 따라 걸어옴: 느려지는 만큼 발걸음도 작아지다 멈춤 */
-function walkIn(el, x, dur, delay) {
-  const from = -28, a = .5, v = 1 / (a + (1 - a) / 2), N = 110, go = [], bob = [];
+/* 화면 밖에서 길을 따라 걸어옴: 느려지는 만큼 발걸음도 작아지다 멈춤. side: -1 왼쪽에서, 1 오른쪽에서 */
+function walkIn(el, x, dur, delay, side) {
+  const from = side < 0 ? -28 : 128, W = flockBox.clientWidth / 100, a = .5, v = 1 / (a + (1 - a) / 2), N = 110, go = [], bob = [];
   for (let k = 0; k <= N; k++) {
     const t = k / N, u = Math.max(0, t - a), e = v * (t < a ? t : a + u - u * u / (2 * (1 - a)));
-    const amp = Math.sqrt(1 - u / (1 - a)) * (t < 1 ? 1 : 0), ph = (x - from) * e / 16 * Math.PI * 2;
-    go.push({ left: from + (x - from) * e + '%' });
+    const amp = Math.sqrt(1 - u / (1 - a)) * (t < 1 ? 1 : 0), ph = Math.abs(x - from) * e / 16 * Math.PI * 2;
+    go.push({ transform: `translate(-50%,0) translateX(${(from - x) * (1 - e) * W}px)` });
     bob.push({ transform: `translateY(${-4.2 * amp * (.5 - .5 * Math.cos(ph * 2))}%) rotate(${2.6 * amp * Math.sin(ph)}deg)` });
   }
   el.animate(go, { duration: dur, delay, fill: 'backwards' });
   el.querySelector('.b').animate(bob, { duration: dur, delay, fill: 'backwards' });
 }
-/* 제자리에서 살짝 뛰며 돌아서기 */
-function turn(el) {
-  el.classList.add('flip');
-  el.querySelector('.b').animate([{ transform: 'none', easing: 'ease-out' }, { transform: 'translateY(-7%)', offset: .5, easing: 'ease-in' }, { transform: 'none' }], { duration: 600 });
+/* 얼굴 움직임: 시간표 [때(0~1), 고개 각도, 눈 감음, 입 벌림]을 부드럽게 이음 */
+function face(el, mouth, dur, rows) {
+  const row = f => rows.map(r => ({ offset: r[0], easing: 'ease-in-out', ...f(r) })), o = { duration: dur };
+  el.querySelector('.hd').animate(row(r => ({ transform: `translate(${r[1] * .09}%,${Math.max(0, r[1]) * .27}%) rotate(${r[1]}deg)` })), o);
+  el.querySelector('.shut').animate(row(r => ({ opacity: r[2] })), o);
+  el.querySelector('.' + mouth).animate(row(r => ({ opacity: r[3] })), o);
 }
+/* 매애~: 고개를 들며 입을 벌리고 떨림 */
+const call = (el, dur) => face(el, 'call', dur, [[0, 0, 0, 0], [.16, -8, 0, 1], [.3, -6, 0, .55], [.42, -8.5, 0, 1], [.54, -6.5, 0, .6], [.66, -8, 0, 1], [.8, -5, 0, .5], [1, 0, 0, 0]]);
+/* 하품: 눈을 감고 고개를 젖히며 크게 하품한 뒤 꾸벅 졸다가 눈을 뜸 */
+const yawn = (el, dur) => face(el, 'yawn', dur, [[0, 0, 0, 0], [.16, -4, 1, .1], [.3, -11, 1, 1], [.46, -11, 1, 1], [.6, 0, 1, 0], [.74, 9, 1, 0], [.84, 9, 1, 0], [1, 0, 0, 0]]);
 /* 고개 숙여 인사: 숙이고 드는 속도가 부드럽게 이어짐. 한 번 또는 period(ms)마다 되풀이 */
 function bow(root, delay = 0, period = 0) {
   const D = 2100, T = period || D, N = 60, hd = [], sh = [], bd = [];
@@ -291,24 +296,36 @@ for (let i = 0; i < 36; i++) {
 /* 울타리 넘는 양: 길에서 달려와 울타리 왼쪽 끝을 폴짝 넘어 오른쪽으로 */
 let n = 0, taps = 0, mode = 'tap';
 function setNum(v) { n = v; num.textContent = v; count.classList.remove('bump'); void count.offsetWidth; count.classList.add('bump'); }
-function jump(dur = 1700, scale = 1, quiet = false, dy = 0) {
-  const w = 30 * scale, el = makeSheep('jump', w, 0, 0);
-  el.style.left = '0'; el.style.top = '0'; el.style.zIndex = 4;
-  const kf = [];
-  for (let k = 0; k <= 60; k++) {
-    const t = k / 60, x = -20 + 140 * t;
-    const u = Math.max(0, (t - .3) / .7);
-    const y = 86 + dy + (74 - 86) * u - 74 * u * (1 - u) - Math.abs(Math.sin(t * 34)) * 1.2 * (1 - ease((t - .18) / .12));
-    const rot = ease((t - .22) / .16) * (-12 + 21 * u);
-    kf.push({ left: x + '%', top: y + '%', transform: `translate(-50%,-100%) rotate(${rot}deg)`, offset: t });
+/* 뛰는 양은 미리 만들어 두고 돌려 씀 */
+const pool = [];
+function runner() {
+  const el = document.createElement('div');
+  el.className = 'sh'; el.style.cssText = 'left:0;top:0;z-index:4;opacity:0';
+  el.innerHTML = `<div class="b"><div class="shadow"></div><span class="pic"><img src="${IMG.jump}" alt=""></span></div>`;
+  art.appendChild(el); pool.push(el); return el;
+}
+for (let i = 0; i < 16; i++) runner();
+function jump(dur = 1900, scale = 1, quiet = false, dy = 0) {
+  const el = pool.find(p => !p.busy) || runner(), W = art.clientWidth, H = art.clientHeight, w = W * .3 * scale, kf = [], sd = [];
+  el.busy = true; el.style.width = w + 'px'; el.style.transformOrigin = `50% ${-w * .56}px`;
+  for (let k = 0; k <= 90; k++) {
+    const t = k / 90, u = Math.max(0, (t - .27) / .73), q = u < .1 ? u * u / .2 : (u - .05), v = q / .95; /* 발을 구르는 순간도 이어지게 */
+    const run = 1 - ease((t - .16) / .12);
+    const y = 86 + dy - 12 * v - 74 * v * (1 - v) - (.5 - .5 * Math.cos(t * 58)) * 1.3 * run;
+    const rot = ease((t - .2) / .2) * (-13 + 23 * v) + Math.sin(t * 29) * 2 * run;
+    kf.push({ transform: `translate(${(-.2 + 1.4 * t) * W - w / 2}px,${y / 100 * H}px) rotate(${rot}deg)`, opacity: 1 });
+    sd.push({ opacity: 1 - ease((t - .24) / .12) });
   }
-  el.style.transform = 'translate(-50%,-100%)';
-  el.querySelector('.b').style.position = 'relative';
-  const an = el.animate(kf, { duration: dur, easing: 'linear', fill: 'forwards' });
-  an.onfinish = () => el.remove();
+  el.querySelector('.shadow').animate(sd, { duration: dur });
+  el.animate(kf, { duration: dur }).onfinish = () => { el.busy = false; };
   if (!quiet) {
-    setTimeout(() => { SFX.jump(); const r = el.getBoundingClientRect(), sr = stage.getBoundingClientRect(), b = document.createElement('div'); b.className = 'boing'; b.textContent = '폴짝!'; b.style.left = (r.left - sr.left + r.width * .5) + 'px'; b.style.top = (r.top - sr.top - 10) + 'px'; stage.appendChild(b); setTimeout(() => b.remove(), 800); }, dur * .36);
-    setTimeout(() => SFX.bleat(.95 + Math.random() * .4, .6), dur * .45);
+    later(dur * .36, () => { SFX.jump(); const r = el.getBoundingClientRect(), sr = stage.getBoundingClientRect(), b = document.createElement('div'); b.className = 'boing'; b.textContent = '폴짝!'; b.style.left = (r.left - sr.left + r.width * .5) + 'px'; b.style.top = (r.top - sr.top - r.width * 1.1 - 10) + 'px'; stage.appendChild(b); later(800, () => b.remove()); });
+    later(dur * .45, () => SFX.bleat(.95 + Math.random() * .4, .6));
+  } else {
+    /* 뛰는 양마다 제 자리쯤에서 매~ */
+    const at = .12 + Math.random() * .5;
+    later(dur * at, () => SFX.flock(scale, Math.max(-.8, Math.min(.8, (at - .5) * 2))));
+    later(dur * .32, () => SFX.tick(2.1 - scale + Math.random() * .4));
   }
   return dur * .55;
 }
@@ -320,53 +337,50 @@ stage.addEventListener('pointerdown', () => {
   setTimeout(() => setNum(n + 1), t);
   if (taps === 1) { mode = 'auto'; hint.style.opacity = 0; later(450, () => { hint.innerHTML = '양 한 마리… 음냐… 졸려…<small>양들이 알아서 넘어가요</small>'; hint.style.opacity = 1; }); later(900, flood); }
 });
-/* 양 떼: 드문드문 → 우르르 → 다시 드문드문. 다 지나가기 전에 마지막 세 마리가 뒤따라 걸어 들어옴 */
+/* 양 떼: 드문드문 → 우르르 → 다시 드문드문. 다 지나가기 전에 마지막 세 마리가 걸어 들어옴 */
 function flood() {
-  const start = n, end = 2027, D = 3200, t0 = performance.now();
-  let next = 0, beat = 0, led = false;
+  const start = n, end = 2027, D = 3900, t0 = performance.now();
+  let next = 0, led = false, shown = -1;
   later(1100, () => { hint.style.opacity = 0; });
   (function step(now) {
     const ms = now - t0, p = Math.max(0, Math.min(1, ms / D)), rush = Math.sin(Math.PI * Math.min(1, p * 1.05));
-    num.textContent = Math.round(start + (end - start) * ease(p));
-    if (ms >= next && p < .86) {
-      next = ms + 360 - 240 * rush;
-      jump(1750 - 650 * rush + Math.random() * 250, .5 + Math.random() * .35, true, Math.random() * 6 - 3);
+    const v = Math.round(start + (end - start) * ease(p));
+    if (v !== shown) num.textContent = shown = v;
+    if (ms >= next && p < .8) {
+      next = ms + 380 - 230 * rush;
+      jump(2100 - 450 * rush + Math.random() * 300, .5 + Math.random() * .35, true, Math.random() * 6 - 3);
     }
-    if (ms >= beat && p < .92) { beat = ms + 170; SFX.tick(1.6 + Math.random()); }
-    if (!led && p > .58) { led = true; family(); }
+    if (!led && ms > 2300) { led = true; family(); }
     if (p < 1) requestAnimationFrame(step); else setNum(end);
   })(t0);
 }
-/* 마지막 세 마리: 양 떼를 뒤따라 걸어옴 → 졸음 → 하품하는 사이 날이 밝음 → 인사 → 그대로 편지 위로.
-   앞 동작이 끝나기 전에 다음 동작이 시작되게 겹쳐 둠 */
+/* 마지막 세 마리: 큰 양은 떼를 뒤따라 왼쪽에서, 아기 양 둘은 오른쪽에서 마주 걸어옴 → 하품하고 조는 사이 날이 밝음 → 인사 → 그대로 편지 위로.
+   같은 양이 처음부터 끝까지 이어서 움직이고, 앞 동작이 끝나기 전에 다음 동작이 시작됨 */
 function family() {
   mode = 'end';
-  const s = makeSheep('stand', 40, 29, 94), f1 = makeSheep('stand', 20, 60, 93), f2 = makeSheep('stand', 17, 79, 91), all = [s, f1, f2];
+  const s = makeSheep(40, 29, 94), f1 = makeSheep(20, 60, 93, 'flip'), f2 = makeSheep(17, 79, 91, 'flip'), all = [s, f1, f2];
   s.style.zIndex = 6; f1.style.zIndex = 5; f2.style.zIndex = 4;
   all.forEach((x, i) => breathe(x, i * 900));
-  walkIn(f2, 79, 2700, 0); walkIn(f1, 60, 2600, 300); walkIn(s, 29, 2300, 800);
-  later(2650, () => turn(f2)); later(2850, () => turn(f1));
-  later(2900, () => f2.classList.add('doze')); later(3150, () => f1.classList.add('doze'));
-  later(3000, () => { setKind(s, 'sleepy'); SFX.bleat(.75, 1.1); });
-  later(3200, () => bubble(s, '매애애애애~ (하품)'));
+  walkIn(f1, 60, 2700, 0, 1); walkIn(f2, 79, 2500, 450, 1); walkIn(s, 29, 2400, 500, -1);
+  later(2750, () => f1.classList.add('doze')); later(3050, () => f2.classList.add('doze'));
+  later(2850, () => yawn(s, 2350)); later(3200, () => SFX.bleat(.75, 1.1));
+  later(3250, () => bubble(s, '매애애애애~ (하품)'));
   later(3700, () => { document.body.classList.add('morning'); stage.classList.add('morning'); });
   later(4500, () => {
     const w = document.createElement('div'); w.className = 'wake'; w.textContent = '어? 날이 밝았다!'; stage.appendChild(w);
     later(1500, () => w.classList.add('out')); later(2400, () => w.remove());
   });
   later(4600, () => { document.getElementById('glow').classList.add('on'); document.getElementById('sun').classList.add('up'); });
-  later(4700, () => f1.classList.remove('doze')); later(5000, () => f2.classList.remove('doze'));
-  later(4900, () => setKind(s, 'bleat'));
-  later(5250, () => { bubble(s, '매애애애~!'); SFX.bleat(1.15); });
+  later(4600, () => f1.classList.remove('doze')); later(4850, () => f2.classList.remove('doze'));
+  later(5250, () => { call(s, 1400); bubble(s, '매애애애~!'); SFX.bleat(1.15); });
   later(5500, () => { SFX.chime(); onomato('뾰로로롱~'); });
-  later(5650, () => { bubble(f1, '매~'); SFX.bleat(1.45, .45); });
-  later(6000, () => { bubble(f2, '매애~'); SFX.bleat(1.6, .45); });
+  later(5700, () => { call(f1, 900); bubble(f1, '매~'); SFX.bleat(1.45, .45); });
+  later(6000, () => { call(f2, 900); bubble(f2, '매애~'); SFX.bleat(1.6, .45); });
   later(6100, () => { const r = document.getElementById('sun').getBoundingClientRect(); sparkle(r.left + r.width / 2, r.top + r.height / 2, 26); });
   /* 셋이 나란히 고개 숙여 인사 */
-  later(6700, () => setKind(s, 'stand'));
-  later(7050, () => all.forEach((x, i) => bow(x, i * 140)));
-  later(7450, () => bubble(s, '꾸벅~', 900));
-  later(7900, () => finale(all));
+  later(6850, () => all.forEach((x, i) => bow(x, i * 140)));
+  later(7250, () => bubble(s, '꾸벅~', 900));
+  later(7800, () => finale(all));
 }
 const LETTER = `몽글몽글 양의 해, 2027년이 밝았어요.<br>
 지난 한 해도 정말 애 많이 쓰셨어요.<br>
@@ -383,29 +397,29 @@ function finale(flock) {
   const f = document.createElement('div'); f.className = 'finale';
   f.innerHTML = `<p class="year">2027 정미년 · 양의 해</p>
     <h1 class="greet">새해 복 많이 받으세요</h1>
-    <div class="lw"><div class="letter"><p>${LETTER}</p><p class="sign"><b>정수훈</b> 드림</p></div><div class="peek"></div><div class="peek p2 flip"></div><div class="peek p3 flip"></div></div>
+    <div class="lw"><div class="letter"><p>${LETTER}</p><p class="sign"><b>정수훈</b> 드림</p></div><div class="peek"></div><div class="peek p2"></div><div class="peek p3"></div></div>
     <button class="again" type="button">다시 보기</button>`;
   stage.appendChild(f);
   void f.offsetWidth; f.classList.add('in');
-  /* 고개를 드는 양부터 차례로 그 자리에서 폴짝, 올라오는 편지 위로 옮겨 감 */
+  /* 고개를 드는 양부터 차례로 그 자리에서 폴짝, 올라오는 편지 위로. 양을 옮겨 붙이지 않고 같은 양이 그대로 움직임 */
   later(750, () => f.classList.add('land'));
-  f.querySelectorAll('.peek').forEach((p, i) => later(850 + i * 160, () => {
-    const el = flock[i], body = el.querySelector('.br'), a = body.getBoundingClientRect(), T = 1150;
+  const spots = [...f.querySelectorAll('.peek')], spot = i => { /* 편지 위 자리까지의 거리와 크기 */
+    const el = flock[i], F = flockBox.getBoundingClientRect(), p = spots[i].getBoundingClientRect();
+    return { x: p.left + p.width / 2 - F.left - F.width * parseFloat(el.style.left) / 100, y: p.bottom - F.top - F.height * parseFloat(el.style.top) / 100, k: p.width / el.offsetWidth };
+  }, seat = (d, e = 0, up = 0) => `translate(-50%,0) translate(${d.x * (1 - e)}px,${d.y * (1 - e) - up}px) scale(${1 + (d.k - 1) * (1 - e)})`;
+  spots.forEach((p, i) => later(850 + i * 160, () => {
+    const el = flock[i], T = 1250, hop = stage.clientHeight * .05, d = spot(i), kf = [];
     el.querySelectorAll('.bubble').forEach(b => b.classList.add('out'));
-    body.parentNode.style.height = body.offsetHeight + 'px'; /* 그림자·말풍선 자리 유지 */
-    p.appendChild(body);
-    const b = p.getBoundingClientRect(), dx = a.left - b.left, dy = a.top - b.top, k = a.width / b.width, hop = stage.clientHeight * .05, kf = [];
-    for (let j = 0; j <= 48; j++) {
-      const t = j / 48, e = 1 - ease(t);
-      kf.push({ transform: `translate(${dx * e}px,${dy * e - hop * 4 * t * (1 - t)}px) scale(${1 + (k - 1) * e})` });
-    }
-    p.animate(kf, { duration: T, fill: 'backwards' });
+    for (let j = 0; j <= 80; j++) { const t = j / 80; kf.push({ transform: seat(d, 1 - ease(t), hop * 4 * t * (1 - t)) }); }
+    el.style.transform = seat(d);
+    el.animate(kf, { duration: T });
     el.querySelector('.shadow').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, fill: 'forwards' });
     /* 사뿐히 내려앉기 */
-    body.querySelector('.pic').parentNode.animate([{ transform: 'scale(1)', easing: 'ease-out' }, { transform: 'scale(1.05,.92)', offset: .35, easing: 'ease-in-out' }, { transform: 'scale(1)' }], { duration: 600, delay: T - 90 });
-    bow(body, T + 900, 5200);
-    later(T + 1000, () => el.remove());
+    el.querySelector('.b').animate([{ transform: 'scale(1)', easing: 'ease-in-out' }, { transform: 'scale(1.05,.93)', offset: .35, easing: 'ease-in-out' }, { transform: 'scale(1)' }], { duration: 650, delay: T - 110 });
+    bow(el, T + 900, 5200);
   }));
+  /* 주소창이 접히거나 화면을 돌려도 편지 위에 앉아 있게 */
+  later(2600, () => { const fix = () => flock.forEach((el, i) => { el.style.transform = seat(spot(i)); }); fix(); addEventListener('resize', fix); });
   f.querySelector('.again').addEventListener('click', e => { e.stopPropagation(); location.reload(); });
 }
 </script></body></html>
