@@ -94,15 +94,17 @@ body.morning{background:#f3c9cf}
 .snd{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;z-index:60;font:inherit;font-size:14px;border:0;border-radius:999px;padding:8px 14px;min-height:40px;background:rgba(255,255,255,.75);color:#5a3d4a;box-shadow:0 2px 0 rgba(0,0,0,.08)}
 /* 마무리 */
 .finale{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:max(7%,52px) 18px max(18px,env(safe-area-inset-bottom));z-index:30;pointer-events:none;text-align:center}
-.finale>*{pointer-events:auto}
-.finale .year{margin:0;font-size:clamp(15px,4cqw,20px);opacity:0;transform:translateY(10px);transition:.9s ease-out;color:#8a4f3a;background:rgba(255,255,255,.55);padding:.2em .8em;border-radius:999px}
+.finale.land>*{pointer-events:auto}
+/* 편지 화면은 미리 만들어 두고(거의 안 보이게) 나올 때는 움직이기만 해서 끊기지 않음 */
+.finale .year,.finale .greet,.finale .letter,.finale .again{will-change:transform,opacity}
+.finale .year{margin:0;font-size:clamp(15px,4cqw,20px);opacity:.002;transform:translateY(10px);transition:.9s ease-out;color:#8a4f3a;background:rgba(255,255,255,.55);padding:.2em .8em;border-radius:999px}
 .finale .greet{margin:.25em 0 0;font-weight:400;font-size:clamp(26px,9cqw,60px);line-height:1.15;word-break:keep-all;color:#fff;-webkit-text-stroke:6px #ff7a59;paint-order:stroke;text-shadow:0 6px 0 rgba(255,122,89,.3)}
-.finale .greet{opacity:0;transform:translateY(26px);transition:opacity 1.2s .15s ease-out,transform 1.4s .15s cubic-bezier(.2,.7,.3,1)}
+.finale .greet{opacity:.002;transform:translateY(26px);transition:opacity 1.2s .15s ease-out,transform 1.4s .15s cubic-bezier(.2,.7,.3,1)}
 .finale.in .greet{opacity:1;transform:none}
 .finale.in .year{opacity:1;transform:none}
 .finale .lw{position:relative;margin-top:auto;max-width:100%}
 /* 편지: 시안 1번(노란 형광펜) */
-.finale .letter{font-family:'Letter','Jua','Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#3a2e36;-webkit-text-stroke:.026em currentColor;background:rgba(255,255,255,.93);border-radius:1.28em;padding:1em .9em .62em;font-size:3.5cqw;line-height:1.53;white-space:nowrap;box-shadow:0 .4em .95em rgba(60,45,60,.24);opacity:0;transform:translateY(70px);transition:opacity .9s ease-out,transform 1.2s cubic-bezier(.25,.8,.35,1)}
+.finale .letter{font-family:'Letter','Jua','Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#3a2e36;-webkit-text-stroke:.026em currentColor;background:rgba(255,255,255,.93);border-radius:1.28em;padding:1em .9em .62em;font-size:3.5cqw;line-height:1.53;white-space:nowrap;box-shadow:0 .4em .95em rgba(60,45,60,.24);opacity:.002;transform:translateY(70px);transition:opacity .9s ease-out,transform 1.2s cubic-bezier(.25,.8,.35,1)}
 .finale.land .letter{opacity:1;transform:none}
 .finale .peek{position:absolute;bottom:calc(100% - 8px);width:27%;left:0;pointer-events:none;transform-origin:0 0;z-index:2}
 .finale .peek{aspect-ratio:503/554}
@@ -111,7 +113,7 @@ body.morning{background:#f3c9cf}
 .finale .letter p+p{margin-top:.5em}
 .finale .letter .sign{text-align:right;margin:.5em 1.3em 0 0;line-height:1;font-size:1.11em;color:#14264d;-webkit-text-stroke:.04em currentColor}
 .finale .sign b{display:inline-block;font-weight:400;font-size:2.2em;line-height:.98;padding:0 .24em;margin-right:.02em;-webkit-text-stroke:.05em currentColor;background:#ffd83d;border-radius:.11em}
-.finale .again{margin-top:10px;font:inherit;font-size:16px;border:0;border-radius:999px;padding:10px 22px;min-height:44px;background:#ff8a5c;color:#fff;box-shadow:0 4px 0 #e0623a;opacity:0;transition:.8s 1.4s}
+.finale .again{margin-top:10px;font:inherit;font-size:16px;border:0;border-radius:999px;padding:10px 22px;min-height:44px;background:#ff8a5c;color:#fff;box-shadow:0 4px 0 #e0623a;opacity:.002;transition:.8s 1.4s}
 .finale.land .again{opacity:1}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style></head><body>
@@ -393,14 +395,24 @@ const LETTER = `몽글몽글 양의 해, 2027년이 밝았어요.<br>
 <p>몸도 마음도 늘 건강하시고,<br>
 양털처럼 포근하고 따뜻한 한 해<br>
 보내시길 진심으로 바라요.`;
-function finale(flock) {
-  const f = document.createElement('div'); f.className = 'finale';
+/* 첫 화면에서 쉬는 동안 편지 화면을 미리 만들어 둠 */
+let fin = null;
+function readyFinale() {
+  if (fin) return fin;
+  const f = fin = document.createElement('div'); f.className = 'finale'; f.setAttribute('aria-hidden', 'true');
   f.innerHTML = `<p class="year">2027 정미년 · 양의 해</p>
     <h1 class="greet">새해 복 많이 받으세요</h1>
     <div class="lw"><div class="letter"><p>${LETTER}</p><p class="sign"><b>정수훈</b> 드림</p></div><div class="peek"></div><div class="peek p2"></div><div class="peek p3"></div></div>
     <button class="again" type="button">다시 보기</button>`;
+  f.querySelector('.again').tabIndex = -1;
+  f.querySelector('.again').addEventListener('click', e => { e.stopPropagation(); location.reload(); });
   stage.appendChild(f);
-  void f.offsetWidth; f.classList.add('in');
+  return f;
+}
+readyFinale();
+function finale(flock) {
+  const f = readyFinale(); void f.offsetWidth;
+  f.removeAttribute('aria-hidden'); f.querySelector('.again').tabIndex = 0; f.classList.add('in');
   /* 고개를 드는 양부터 차례로 그 자리에서 폴짝, 올라오는 편지 위로. 양을 옮겨 붙이지 않고 같은 양이 그대로 움직임 */
   later(750, () => f.classList.add('land'));
   const spots = [...f.querySelectorAll('.peek')], spot = i => { /* 편지 위 자리까지의 거리와 크기 */
@@ -420,6 +432,5 @@ function finale(flock) {
   }));
   /* 주소창이 접히거나 화면을 돌려도 편지 위에 앉아 있게 */
   later(2600, () => { const fix = () => flock.forEach((el, i) => { el.style.transform = seat(spot(i)); }); fix(); addEventListener('resize', fix); });
-  f.querySelector('.again').addEventListener('click', e => { e.stopPropagation(); location.reload(); });
 }
 </script></body></html>
